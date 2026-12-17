@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hệ thống ôn tập toàn diện 7 chương môn Đảm bảo chất lượng phần mềm (RIPT - PTIT), phương pháp suy luận giải bài tập và bộ đề thi mẫu thực chiến dự án MeetingMind & S-School." />
+  <title>Đảm Bảo Chất Lượng Phần Mềm — Cẩm Nang 7 Chương & Đề Thi Mẫu Dự Án</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- ==================== MOBILE BACKDROP ==================== -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ==================== SIDEBAR NAVIGATION ==================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+      <div class="sidebar-brand">
+        <div class="brand-badge">SQA</div>
+        <div class="brand-text">
+          <h1>Đảm Bảo Chất Lượng PM</h1>
+          <span>7 Chương Bài Giảng &amp; Đề Thi Dự Án</span>
+        </div>
+      </div>
+
+      <div class="sidebar-progress">
+        <div class="progress-meta">
+          <span>Tiến độ ôn tập đã hoàn thành</span>
+          <strong id="progressText">0 / 10 mục</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-group-label">Định hướng &amp; Chiến lược thi</div>
+        <button class="nav-link active" data-target="tong-quan">
+          <span class="nav-num">★</span>
+          <span>Tổng quan &amp; Bố cục thi 3 phần</span>
+          <span class="nav-check" data-check="tong-quan">✓</span>
+        </button>
+
+        <div class="nav-group-label">Nội dung 7 Chương Bài giảng</div>
+        <button class="nav-link" data-target="chuong-1">
+          <span class="nav-num">C1</span>
+          <span>Tổng quan về ĐBCLPM (SQA)</span>
+          <span class="nav-check" data-check="chuong-1">✓</span>
+        </button>
+        <button class="nav-link" data-target="chuong-2">
+          <span class="nav-num">C2</span>
+          <span>ĐBCL với Vòng đời PTPM (SDLC)</span>
+          <span class="nav-check" data-check="chuong-2">✓</span>
+        </button>
+        <button class="nav-link" data-target="chuong-3">
+          <span class="nav-num">C3</span>
+          <span>Hoạt động Rà soát (Reviews)</span>
+          <span class="nav-check" data-check="chuong-3">✓</span>
+        </button>
+        <button class="nav-link" data-target="chuong-4">
+          <span class="nav-num">C4</span>
+          <span>Kiểm thử PM: Quy trình &amp; Cấp độ</span>
+          <span class="nav-check" data-check="chuong-4">✓</span>
+        </button>
+        <button class="nav-link" data-target="chuong-5">
+          <span class="nav-num">C5</span>
+          <span>Kỹ thuật Kiểm thử Hộp đen</span>
+          <span class="nav-check" data-check="chuong-5">✓</span>
+        </button>
+        <button class="nav-link" data-target="chuong-6">
+          <span class="nav-num">C6</span>
+          <span>Kỹ thuật Kiểm thử Hộp trắng</span>
+          <span class="nav-check" data-check="chuong-6">✓</span>
+        </button>
+        <button class="nav-link" data-target="chuong-7">
+          <span class="nav-num">C7</span>
+          <span>Các công cụ hỗ trợ SQA</span>
+          <span class="nav-check" data-check="chuong-7">✓</span>
+        </button>
+
+        <div class="nav-group-label">Thực hành &amp; Đề thi mẫu</div>
+        <button class="nav-link" data-target="phuong-phap-bai-tap">
+          <span class="nav-num">⚡</span>
+          <span>Phương pháp suy luận &amp; Máy tính BT</span>
+          <span class="nav-check" data-check="phuong-phap-bai-tap">✓</span>
+        </button>
+        <button class="nav-link nav-highlight" data-target="de-thi-mau">
+          <span class="nav-num">🔥</span>
+          <span>Đề thi mẫu: MeetingMind &amp; S-School</span>
+          <span class="nav-check" data-check="de-thi-mau">✓</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Mở menu">☰</button>
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="search" id="globalSearch" placeholder="Tìm nhanh khái niệm, công thức BVA, V(G), FR-12, UC-04, tình huống..." autocomplete="off" />
+            <span class="search-kbd">Ctrl+K</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn-action" id="markDoneBtn" title="Đánh dấu đã học xong mục hiện tại">✓ Đã học mục này</button>
+          <button class="btn-action" id="themeToggle" title="Chuyển chế độ Sáng / Tối">🌙 Tối</button>
+          <button class="btn-action btn-primary" id="printBtn" title="In hoặc lưu PDF">🖨️ In / PDF</button>
+        </div>
+      </header>
+
+      <!-- Global Search Dropdown -->
+      <div class="search-results-panel" id="searchResultsPanel"></div>
+
+      <!-- Main Views -->
+      <main class="content-area" id="contentArea">
+
+        <!-- ===================================================================
+             VIEW 0: TỔNG QUAN & CHIẾN LƯỢC THI 3 PHẦN BÁM SÁT YÊU CẦU CỦA THẦY
+             =================================================================== -->
+        <section class="page-view active" id="tong-quan" data-title="Tổng quan & Chiến lược thi 3 phần">
+          <div class="hero-banner">
+            <span class="hero-tag">📘 Học phần Đảm bảo chất lượng phần mềm (45 tiết — RIPT / PTIT)</span>
+            <h2>Cẩm Nang Toàn Diện 7 Chương Lý Thuyết – Thực Hành &amp; Đề Thi Mẫu Dự Án</h2>
+            <p>Tổng hợp đầy đủ 100% kiến thức từ 394 trang bài giảng gốc, kết hợp phương pháp suy luận giải bài tập và bộ đề thi mẫu 3 phần bám sát yêu cầu phòng thi áp dụng trực tiếp trên 2 dự án <strong>MeetingMind</strong> và <strong>S-School</strong>.</p>
+            <div class="hero-stats">
+              <div class="stat-pill">
+                <strong>7 Chương</strong>
+                <span>Đầy đủ Lý thuyết, Thực hành &amp; Checklist rà soát</span>
+              </div>
+              <div class="stat-pill">
+                <strong>5 + 4 Kỹ thuật</strong>
+                <span>Hộp đen (EP, BVA, DT, ST, Pairwise) &amp; Hộp trắng (CFG, V(G), Loop, DataFlow)</span>
+              </div>
+              <div class="stat-pill">
+                <strong>3 Phần Đề Thi</strong>
+                <span>Tiểu luận dự án • Thực hành Test Case • Tình huống thay đổi bất ngờ</span>
+              </div>
+              <div class="stat-pill">
+                <strong>2 Dự Án Lớn</strong>
+                <span>6 Bộ đề mẫu giải chi tiết cho MeetingMind &amp; S-School</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phân tích cấu trúc đề thi theo đúng yêu cầu của thầy -->
+          <article class="section-card">
+            <h3>🎯 Giải mã Cấu trúc Đề thi Cuối kỳ theo đúng yêu cầu của Giảng viên <span class="badge badge-exam">Trọng tâm phòng thi</span></h3>
+            <p>Khác với lối học vẹt lý thuyết rời rạc, đề thi môn Đảm bảo chất lượng phần mềm yêu cầu mỗi sinh viên <strong>làm bài cá nhân tại phòng thi nhưng gắn chặt với tài liệu dự án nhóm</strong> (SRS, FRD, Use Case, Sơ đồ chức năng, Thiết kế kiến trúc/DB/API và bảng phân công thành viên). Bài thi xoay quanh <strong>3 trụ cột liên hoàn</strong>:</p>
+
+            <div class="grid-3">
+              <div class="mini-card">
+                <h4>1️⃣ Phần I: Tiểu luận (Lý thuyết áp vào Dự án)</h4>
+                <p><strong>Yêu cầu:</strong> Vận dụng lý thuyết Chương 1, 2, 3, 4, 7 để phân tích trực tiếp trên dự án hoặc luồng nghiệp vụ bạn phụ trách.</p>
+                <ul>
+                  <li>Xác định các <strong>vấn đề chất lượng</strong> (theo McCall / NFR: phân quyền, toàn vẹn dữ liệu, hiệu năng, đồng bộ).</li>
+                  <li><strong>Rà soát đặc tả (Review SRS/FRD):</strong> chỉ ra điểm mơ hồ, thiếu biên, chưa rõ ngoại lệ và đề xuất hướng chuẩn hóa.</li>
+                  <li>Lựa chọn <strong>chiến lược, cấp độ &amp; phương pháp kiểm thử</strong> (Unit/Integration/System/API) kèm bộ công cụ QA phù hợp.</li>
+                </ul>
+              </div>
+
+              <div class="mini-card">
+                <h4>2️⃣ Phần II: Thực hành (Thiết kế &amp; Thực thi Kiểm thử)</h4>
+                <p><strong>Yêu cầu:</strong> Thiết kế bộ Test Case chuẩn và mô phỏng thực thi kiểm thử ngay trên các Use Case / tính năng của dự án.</p>
+                <ul>
+                  <li>Chọn đúng kỹ thuật <strong>Hộp đen</strong> (EP, BVA, Bảng quyết định, Chuyển trạng thái) &amp; <strong>Hộp trắng</strong> (vẽ CFG, tính <code>V(G)</code>, tìm đường độc lập).</li>
+                  <li>Lập <strong>Bảng Test Case chuẩn</strong> có truy vết (<code>BR → FR → UC</code>), Tiền điều kiện, Các bước, Dữ liệu test cụ thể, Kết quả mong đợi.</li>
+                  <li>Ghi nhận kết quả thực thi &amp; viết <strong>Phiếu báo cáo lỗi (Bug Report)</strong> nếu phát hiện khiếm khuyết.</li>
+                </ul>
+              </div>
+
+              <div class="mini-card">
+                <h4>3️⃣ Phần III: Phân tích Tình huống bất ngờ (Change Request)</h4>
+                <p><strong>Yêu cầu:</strong> Giảng viên đưa ra một thay đổi nghiệp vụ/kỹ thuật ngay tại phòng thi trên 1 tính năng của dự án.</p>
+                <ul>
+                  <li>Phân tích <strong>yêu cầu, quy tắc nghiệp vụ (BR), luồng Use Case và thiết kế (UI/API/DB)</strong> phải sửa đổi ra sao.</li>
+                  <li>Chỉ định chính xác <strong>Test Case nào giữ nguyên (hồi quy), Test Case nào phải sửa đổi</strong> (so sánh Trước &amp; Sau) hoặc loại bỏ.</li>
+                  <li>Xây dựng <strong>Test Case bổ sung mới</strong> (hợp lệ, ngoại lệ, biên) &amp; đánh giá <strong>tác động dây chuyền</strong> sang các luồng kế tiếp.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="callout amber">
+              <div class="callout-title">📋 Checklist chuẩn bị tài liệu Dự án trước ngày thi (Theo nhắc nhở nhóm)</div>
+              <ul>
+                <li><strong>Bảng phân công thành viên rõ ràng:</strong> Mỗi thành viên nắm thật chắc luồng/module mình đứng tên nhưng vẫn phải hiểu luồng đầu vào – đầu ra của cả nhóm (vì thầy có thể hỏi tác động liên luồng).</li>
+                <li><strong>Bộ hồ sơ đồng bộ truy vết:</strong> Quy tắc nghiệp vụ (<code>BR</code>) ↔ Yêu cầu chức năng (<code>FR</code>) &amp; phi chức năng (<code>NFR</code>) ↔ Đặc tả Use Case (<code>UC</code>: Tiền điều kiện, Luồng chính, Luồng thay thế A, Luồng ngoại lệ E, Hậu điều kiện) ↔ Sơ đồ chức năng, BPMN, Sequence, DB Schema, API.</li>
+                <li>Truy cập ngay mục <button class="btn-action btn-primary" onclick="navigateTo('de-thi-mau')" style="padding:0.2rem 0.6rem;">🔥 Đề thi mẫu: MeetingMind &amp; S-School</button> ở menu trái để luyện trọn bộ đề thi sát thực tế cho cả 2 dự án!</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Bản đồ 7 chương -->
+          <article class="section-card">
+            <h3>🗺️ Bản đồ tư duy 7 Chương &amp; Mối liên hệ với Đề thi</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Chương</th>
+                    <th>Tên chương trong bài giảng</th>
+                    <th>Trọng tâm Lý thuyết</th>
+                    <th>Ứng dụng vào Thực hành &amp; Bài thi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Chương 1</strong></td>
+                    <td>Tổng quan về ĐBCLPM</td>
+                    <td>4 thành phần PM; Error → Fault → Failure; 9 nguyên nhân lỗi; SQA vs Tester/QC; Verification vs Validation vs Qualification; 11 tiêu chí McCall.</td>
+                    <td><strong>Câu Tiểu luận mở đầu:</strong> Xác định các tiêu chí chất lượng sống còn &amp; phân tích rủi ro lỗi tiềm ẩn trong dự án.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Chương 2</strong></td>
+                    <td>ĐBCL với mô hình SDLC</td>
+                    <td>Waterfall, V-Model, Prototype, Spiral, RUP, Agile (Scrum/Kanban); SQA hợp đồng/đặc tả/thiết kế/code; Phân loại kiểm thử 4 chiều; Test Case bộ 3.</td>
+                    <td><strong>Câu Tiểu luận quy trình:</strong> Giải thích vì sao phải SQA sớm (chi phí lỗi Capers Jones), chọn mô hình V-Model/Agile &amp; chiến lược Manual + Auto.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Chương 3</strong></td>
+                    <td>Hoạt động rà soát (Reviews)</td>
+                    <td>Formal Design Reviews (12 loại DR), Peer Reviews (Walkthrough vs Inspection), Ý kiến chuyên gia, 4 độ đo hiệu quả, hệ thống Checklist.</td>
+                    <td><strong>Rà soát tài liệu dự án:</strong> Dùng Checklist phân tích yêu cầu/thiết kế để bắt lỗi đặc tả thiếu biên, thiếu ngoại lệ trong SRS của nhóm.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Chương 4</strong></td>
+                    <td>Kiểm thử phần mềm</td>
+                    <td>Quy trình 5 pha (Input/Output); Cấu trúc 7 phần Test Plan; Vòng đời xử lý lỗi (Bug Lifecycle); 4 cấp độ (Unit Driver/Stub, Integration, System, UAT Alpha/Beta); Debug.</td>
+                    <td><strong>Lập kế hoạch &amp; Thiết kế kiểm thử:</strong> Viết Test Plan rút gọn cho dự án, chọn cấp độ kiểm thử tích hợp API/Microservice, mô tả xử lý bug.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Chương 5</strong></td>
+                    <td>Kiểm thử hộp đen</td>
+                    <td>Phân lớp tương đương (EP), Giá trị biên (BVA: <code>4n+1</code>, <code>6n+1</code>, <code>5^n</code>, <code>7^n</code>), Bảng quyết định, Chuyển dịch trạng thái (Phủ cấp 1 &amp; 2), Kiểm thử theo cặp (Pairwise).</td>
+                    <td><strong>Trọng tâm Thực hành &amp; Tình huống:</strong> Thiết kế Test Case cho tất cả Use Case dự án (upload tệp, duyệt biên bản, Kanban, ký số học bạ, tính học phí).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Chương 6</strong></td>
+                    <td>Kiểm thử hộp trắng</td>
+                    <td>5 cấp độ phủ (Cấp 0 → Cấp 4); Đồ thị dòng CFG; Độ phức tạp Cyclomatic <code>V(G) = E-N+2 = P+1</code>; Đường độc lập cơ sở; Kiểm thử vòng lặp; Luồng dữ liệu (<code>d, r, u</code>).</td>
+                    <td><strong>Bài tập thuật toán &amp; Unit Test:</strong> Vẽ CFG cho hàm xử lý nghiệp vụ của dự án, tính <code>V(G)</code>, sinh bộ Test Case phủ 100% nhánh &amp; câu lệnh.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Chương 7</strong></td>
+                    <td>Các công cụ SQA</td>
+                    <td>Quản lý QA/Bug (Jira, Redmine, Bugzilla); Unit (JUnit, Jtest, Sonar); Auto UI (Selenium 4 thành phần, Appium); API (Postman, Tosca); Hiệu năng (JMeter, LoadRunner); Bảo mật (OWASP ZAP).</td>
+                    <td><strong>Đề xuất hệ sinh thái Tool cho dự án:</strong> Áp Kim tự tháp kiểm thử chọn bộ công cụ khớp kiến trúc Next.js/NestJS/AWS của dự án.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 1: CHƯƠNG 1 — TỔNG QUAN VỀ ĐẢM BẢO CHẤT LƯỢNG PHẦN MỀM
+             =================================================================== -->
+        <section class="page-view" id="chuong-1" data-title="Chương 1: Tổng quan về Đảm bảo chất lượng phần mềm">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-meta-tag">Chương 1 • Slide 5 – 48</span>
+              <h2>Tổng quan về Đảm bảo chất lượng phần mềm</h2>
+              <p>Bản chất phần mềm, chuỗi nhân quả Error – Fault – Failure, 9 nguyên nhân gốc gây lỗi, phân biệt SQA vs QC/Tester, Verification vs Validation và mô hình tiêu chí chất lượng McCall.</p>
+            </div>
+          </div>
+
+          <div class="content-filter-bar">
+            <span style="font-size:0.82rem;font-weight:700;color:var(--text-muted);">Lọc nội dung:</span>
+            <button class="filter-chip active" data-filter="all">Tất cả</button>
+            <button class="filter-chip" data-filter="theory">Lý thuyết cốt lõi</button>
+            <button class="filter-chip" data-filter="method">Phương pháp suy luận &amp; Áp vào dự án</button>
+          </div>
+
+          <!-- 1.1 Khái niệm phần mềm -->
+          <article class="section-card" data-cat="theory">
+            <h3>1.1 Khái niệm và Đặc trưng của Phần mềm <span class="badge badge-theory">Lý thuyết</span></h3>
+            <p>Một sai lầm phổ biến của sinh viên là đồng nhất "phần mềm = code". Trong ĐBCLPM, mọi thành phần cấu thành phần mềm đều phải được kiểm soát chất lượng:</p>
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>📌 Định nghĩa chuẩn quốc tế</h4>
+                <ul>
+                  <li><strong>Theo IEEE:</strong> Phần mềm bao gồm các <em>chương trình máy tính</em>, các <em>thủ tục</em>, các <em>tài liệu</em> liên quan và các <em>dữ liệu</em> liên quan đến hoạt động của hệ thống máy tính.</li>
+                  <li><strong>Theo ISO (4 thành phần cơ bản):</strong>
+                    <ol>
+                      <li><strong>Chương trình máy tính (Code):</strong> Giúp máy tính vận hành thực thi yêu cầu ứng dụng.</li>
+                      <li><strong>Các thủ tục (Procedures):</strong> Định nghĩa thứ tự, lịch biểu thực thi và người chịu trách nhiệm thao tác.</li>
+                      <li><strong>Tài liệu (Documentation):</strong> Gồm <em>Tài liệu phát triển</em> (SRS, thiết kế), <em>Tài liệu sử dụng</em> (User manual) và <em>Tài liệu bảo trì</em> (cấu trúc module hỗ trợ tìm bug/nâng cấp).</li>
+                      <li><strong>Dữ liệu (Data):</strong> Tham số đầu vào, cấu hình vận hành và <em>Chuẩn dữ liệu test</em>.</li>
+                    </ol>
+                  </li>
+                  <li><strong>Theo Roger Pressman (2014):</strong> Gồm (1) Các lệnh cung cấp chức năng &amp; kết quả mong muốn, (2) Cấu trúc dữ liệu giúp thao tác thông tin thích hợp, (3) Tài liệu mô tả thao tác và cách dùng.</li>
+                </ul>
+              </div>
+              <div class="mini-card">
+                <h4>⚙️ Đặc trưng cốt lõi ảnh hưởng tới SQA</h4>
+                <ul>
+                  <li><strong>Được thiết kế/chế tạo chứ không lắp ráp hàng loạt theo khuôn định hình sẵn:</strong> Quá trình phát triển quyết định trực tiếp giá thành và chất lượng.</li>
+                  <li><strong>Tính vô hình (Invisibility):</strong> Không nhìn thấy vật lý như cầu đường hay linh kiện cơ khí; chỉ nhận diện được qua các mô tả/góc nhìn khác nhau (sơ đồ điều khiển, luồng dữ liệu, mô hình tương tác) → <em>Không thể tìm ra toàn bộ lỗi một cách tức thời</em>.</li>
+                  <li><strong>Tính phức tạp logic cao:</strong> Hàng loạt khái niệm và nhánh rẽ; mỗi vòng lặp với một giá trị khác nhau đều là nơi lỗi có thể ẩn nấp.</li>
+                  <li><strong>Luôn biến đổi:</strong> Thay đổi liên tục theo nhu cầu người dùng và môi trường vận hành.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 1.2 Nguyên nhân gây lỗi & Error-Fault-Failure -->
+          <article class="section-card" data-cat="theory">
+            <h3>1.2 Chuỗi nhân quả Error → Fault → Failure &amp; 9 Nguyên nhân gây lỗi <span class="badge badge-theory">Hay ra thi</span></h3>
+
+            <h4>A. Phân biệt chính xác Bộ 3 khái niệm: Lỗi (Error) – Sai sót (Fault/Defect) – Hỏng hóc (Failure)</h4>
+            <div class="formula-box">
+              Con người mắc LỖI (Human Error) ➔ Tạo ra SAI SÓT / KHIẾM KHUYẾT trong phần mềm (Software Fault / Defect) ➔ Khi chạy bị kích hoạt &amp; lan truyền ra Output gây HỎNG HÓC (Software Failure)
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Khái niệm</th>
+                    <th>Bản chất theo Bài giảng</th>
+                    <th>Lưu ý quan trọng khi trả lời thi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Software Error</strong><br/>(Lỗi phần mềm)</td>
+                    <td>Hành vi nhầm lẫn do <strong>con người</strong> gây ra (phân tích viên hiểu nhầm, lập trình viên gõ sai cú pháp hoặc suy nghĩ sai logic).</td>
+                    <td>Gắn với chủ thể con người trong quá trình tư duy/thao tác.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Software Fault / Defect</strong><br/>(Sai sót / Khiếm khuyết)</td>
+                    <td>Biểu hiện tĩnh của Error nằm bên trong mã nguồn hoặc tài liệu gây ra hoạt động không chính xác trong ngữ cảnh cụ thể.</td>
+                    <td>Fault <strong>không phải lúc nào cũng do lỗi code</strong>: có thể do <em>dư thừa hoặc bỏ sót yêu cầu</em> ngay từ khâu khảo sát khách hàng!</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Software Failure</strong><br/>(Hỏng hóc / Sự cố)</td>
+                    <td>Hành vi sai lệch bên ngoài quan sát được khi <strong>Fault bị kích hoạt (activated)</strong> và trạng thái lỗi lan truyền tới kết quả đầu ra.</td>
+                    <td>Một Fault tồn tại trong code nhưng chưa bị kích hoạt hoặc không làm sai kết quả đầu ra thì <strong>chưa gây ra Failure</strong>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout emerald">
+              <div class="callout-title">💡 Ví dụ kinh điển trong Slide 21 (Dùng để lấy điểm tuyệt đối câu phân biệt Error/Fault/Failure)</div>
+              <p>Xét hàm đếm số phần tử bằng 0 trong mảng <code>numZero(x)</code>, nhưng lập trình viên viết nhầm vòng lặp bắt đầu từ chỉ số <code>i = 1</code> thay vì <code>i = 0</code>:</p>
+              <ul>
+                <li><strong>Error:</strong> Lập trình viên nhầm lẫn chỉ số mảng bắt đầu từ 1.</li>
+                <li><strong>Fault:</strong> Câu lệnh <code>for (i = 1; ...)</code> nằm trong mã nguồn (bỏ qua phần tử <code>x[0]</code>).</li>
+                <li><strong>Trường hợp 1 — <code>numZero([2, 7, 0])</code>:</strong> Fault được thực thi, trạng thái bên trong <code>(x=[2,7,0], count=0, i=1, PC=if)</code> là <em>trạng thái lỗi (error state)</em> vì đáng lẽ <code>i=0</code>, nhưng vì <code>x[0]=2 ≠ 0</code> nên lỗi không lan truyền ra kết quả trả về (vẫn trả về <code>1</code> đúng) → <strong>KHÔNG xảy ra Failure</strong>.</li>
+                <li><strong>Trường hợp 2 — <code>numZero([0, 7, 2])</code>:</strong> Trạng thái lỗi lan truyền tới output làm hàm trả về <code>0</code> (kết quả đúng phải là <code>1</code>) → <strong>Xảy ra Failure!</strong></li>
+              </ul>
+            </div>
+
+            <h4>B. 10 Thảm họa &amp; Sự cố lỗi phần mềm điển hình trong lịch sử (Slide 11–19)</h4>
+            <div class="grid-2">
+              <div class="mini-card">
+                <ul>
+                  <li><strong>1. Tên lửa Ariane 5 (1996):</strong> Tái sử dụng module Ariane 4 mà không kiểm thử lại biên, ép kiểu số thực 64-bit sang số nguyên có dấu 16-bit gây tràn số (overflow), nổ sau 37 giây.</li>
+                  <li><strong>2. Tên lửa Patriot (1991):</strong> Sai số làm tròn số thực dấu phẩy động tích lũy theo thời gian chạy liên tục 100 giờ, lệch mục tiêu tên lửa Scud.</li>
+                  <li><strong>3. Sự cố Y2K (Năm 2000):</strong> Lưu năm bằng 2 chữ số (<code>99</code> → <code>00</code>), khiến hệ thống ngân hàng tính lãi suất lệch gần 100 năm, đe dọa hàng không &amp; nhà máy điện.</li>
+                  <li><strong>4. PayPal (2013):</strong> Lỗi xử lý số liệu ghi có nhầm 92 nghìn triệu triệu USD (<code>$92 quadrillion</code>) vào tài khoản người dùng.</li>
+                  <li><strong>5. YouTube Gangnam Style:</strong> Lượt xem vượt giới hạn số nguyên 32-bit có dấu (<code>2,147,483,647</code>), buộc YouTube nâng cấp lên 64-bit.</li>
+                </ul>
+              </div>
+              <div class="mini-card">
+                <ul>
+                  <li><strong>6. Windows Calculator (XP → Win 8):</strong> Tính <code>sqrt(4) - 2</code> trả về <code>-1.068e-19</code> thay vì <code>0</code> do sai số biểu diễn chính xác hữu hạn (đã sửa trên Win 10).</li>
+                  <li><strong>7. Sự cố Year 2038:</strong> Hệ thống 32-bit lưu Unix timestamp (số giây từ 01/01/1970) sẽ tràn số nguyên 32-bit vào <code>03:14:07 UTC 19/01/2038</code>.</li>
+                  <li><strong>8. Mất điện Bắc Mỹ 2003 (50 triệu người):</strong> Lỗi <strong>Race Condition</strong> (2 luồng truy cập chung tài nguyên không đồng bộ) làm tê liệt hệ thống cảnh báo 256 nhà máy điện.</li>
+                  <li><strong>9. Tàu Mars Climate Orbiter ($327.6M):</strong> Phần mềm mặt đất dùng đơn vị Anh (pound-force) trong khi tàu dùng hệ mét (Newton) → lỗi giao tiếp tích hợp làm tàu nổ tung.</li>
+                  <li><strong>10. Nhà mạng AT&amp;T (1990):</strong> Bản cập nhật phần mềm chuyển mạch có lỗi lệnh điều khiển làm tê liệt mạng đường dài Mỹ suốt 9 giờ, thiệt hại 60 triệu USD.</li>
+                </ul>
+              </div>
+            </div>
+
+            <h4>C. 9 Nguyên nhân gốc rễ gây ra lỗi phần mềm (Slide 24–31)</h4>
+            <ol>
+              <li><strong>Định nghĩa sai yêu cầu khách hàng (Gốc rễ lớn nhất):</strong> Hiểu sai, không làm rõ, làm thiếu yêu cầu, hoặc khách hàng đưa quá nhiều yêu cầu thừa không liên quan.</li>
+              <li><strong>Lỗi giao tiếp giữa khách hàng và nhà phát triển:</strong> Không hiểu cấu trúc SRS, thay đổi yêu cầu chỉ nói miệng không lưu văn bản, bỏ sót phản hồi của khách hàng.</li>
+              <li><strong>Sai lệch có chủ ý từ yêu cầu:</strong> Tái sử dụng nguyên xi module dự án cũ mà không chỉnh sửa cho khớp dự án mới vì muốn tiết kiệm thời gian; tự ý cắt bớt yêu cầu do áp lực tiến độ/chi phí.</li>
+              <li><strong>Lỗi thiết kế logic:</strong> Thuật toán sai, trình tự quy trình sai, định nghĩa biên sai, bỏ sót trạng thái hệ thống hoặc bỏ sót xử lý hành vi bất hợp lệ.</li>
+              <li><strong>Lỗi lập trình (Coding):</strong> Lỗi cú pháp (syntax), lỗi logic, lỗi thời gian chạy (runtime).</li>
+              <li><strong>Không tuân thủ tài liệu &amp; chuẩn cấu trúc code:</strong> Bỏ qua template tài liệu và coding conventions, gây khó đọc/khó bảo trì.</li>
+              <li><strong>Thiếu sót trong quá trình kiểm thử:</strong> Áp lực tiến độ, Test Plan sơ sài, báo cáo lỗi thiếu hoặc báo cáo sai lỗi.</li>
+              <li><strong>Lỗi thủ tục (Procedure errors):</strong> Chỉ dẫn thao tác sai thứ tự qua các bước xử lý phức tạp.</li>
+              <li><strong>Lỗi tài liệu (Documentation errors):</strong> Hồ sơ thiết kế sai, hướng dẫn sử dụng sai, hoặc liệt kê chức năng có trong tài liệu nhưng phần mềm thực tế không có.</li>
+            </ol>
+          </article>
+
+          <!-- 1.3 Đảm bảo chất lượng phần mềm -->
+          <article class="section-card" data-cat="theory">
+            <h3>1.3 Chất lượng PM, SQA vs Tester/QC &amp; Bộ 3 Verification – Validation – Qualification <span class="badge badge-theory">Trọng tâm thi</span></h3>
+
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>🔍 Quan điểm &amp; Định nghĩa Chất lượng PM</h4>
+                <ul>
+                  <li><strong>3 góc nhìn:</strong> Người dùng (phù hợp mục đích sử dụng) • Nhà cung cấp (đạt tiêu chí đánh giá đề ra) • Nhà sản xuất (đáp ứng đầy đủ bản đặc tả).</li>
+                  <li><strong>IEEE:</strong> Mức độ hệ thống/thành phần/quá trình đáp ứng (1) yêu cầu quy định và (2) nhu cầu/mong đợi của khách hàng.</li>
+                  <li><strong>ISO (4 chiều chất lượng toàn diện):</strong> Chất lượng quy trình → Chất lượng nội bộ (trong) → Chất lượng ngoài (đối chiếu yêu cầu) → Chất lượng trong sử dụng.</li>
+                  <li><strong>SQA (Đảm bảo chất lượng PM):</strong> Tập hợp hoạt động có chủ đích và có hệ thống ngay từ đầu dự án nhằm <strong>"phòng ngừa"</strong> khiếm khuyết, thỏa mãn tam giác <em>Thời gian + Ngân sách + Chất lượng</em>.</li>
+                </ul>
+              </div>
+              <div class="mini-card">
+                <h4>⚖️ Phân biệt QA (Kỹ sư chất lượng) vs Tester / QC (Kỹ sư kiểm định)</h4>
+                <ul>
+                  <li><strong>QA (Quality Assurance):</strong> Hướng <strong>Quy trình (Process-oriented)</strong> &amp; <strong>Phòng ngừa lỗi</strong>. Giám sát việc định nghĩa và tuân thủ tiêu chuẩn/quy trình xuyên suốt từ hợp đồng, đặc tả, thiết kế, coding convention đến phát hành.</li>
+                  <li><strong>Tester / QC (Quality Control):</strong> Hướng <strong>Sản phẩm (Product-oriented)</strong> &amp; <strong>Phát hiện lỗi</strong>. Khảo sát, chạy thử sản phẩm để tìm sự sai khác so với yêu cầu chức năng/vận hành và log bug để sửa chữa.</li>
+                </ul>
+              </div>
+            </div>
+
+            <h4>Bảng phân biệt Xác minh (Verification) – Thẩm định (Validation) – Đánh giá chất lượng (Qualification)</h4>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tiêu chí</th>
+                    <th>Xác minh (Verification)</th>
+                    <th>Thẩm định (Validation)</th>
+                    <th>Đánh giá chất lượng (Qualification)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Câu hỏi cốt lõi</strong></td>
+                    <td><em>"Are we building the product right?"</em><br/>(Ta có đang xây dựng sản phẩm đúng theo đặc tả của công đoạn trước không?)</td>
+                    <td><em>"Are we building the right product?"</em><br/>(Sản phẩm hoàn thiện có đúng thứ khách hàng thực sự cần và mong đợi không?)</td>
+                    <td><em>"Is it fit for operational &amp; maintenance use?"</em><br/>(Thành phần/hệ thống có chuyên nghiệp, chuẩn hóa để vận hành &amp; bảo trì lâu dài không?)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Thời điểm &amp; Phạm vi</strong></td>
+                    <td>Thực hiện chuyển tiếp <strong>giữa các công đoạn</strong> nhằm ngăn chặn lỗi lọt sang pha sau.</td>
+                    <td>Tập trung vào <strong>toàn bộ hệ thống đã phát triển xong</strong> đối chiếu với yêu cầu khách hàng.</td>
+                    <td>Tập trung vào khía cạnh vận hành thực tế và đặc biệt là <strong>khả năng bảo trì</strong> (chuẩn code, chuẩn tài liệu).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Hoạt động tiêu biểu</strong></td>
+                    <td>Rà soát (Review, Walkthrough, Inspection) &amp; Kiểm thử kỹ thuật từng mức.</td>
+                    <td>Kiểm thử hệ thống tổng thể, Kiểm thử chấp nhận người dùng (UAT, Alpha/Beta).</td>
+                    <td>Đánh giá tuân thủ chuẩn mã hóa, chuẩn tài liệu bảo trì, nghiệm thu vận hành.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- 1.4 McCall & Chuẩn CMM / ISO -->
+          <article class="section-card" data-cat="theory">
+            <h3>1.4 Mô hình 11 Tiêu chí Chất lượng McCall &amp; Các Chuẩn Quản lý Chất lượng <span class="badge badge-theory">Lý thuyết &amp; Đề thi</span></h3>
+            <p>Mô hình <strong>McCall (1977)</strong> phân loại 11 yếu tố chất lượng phần mềm thành <strong>3 nhóm lớn</strong> (Slide 40–47):</p>
+            <div class="grid-3">
+              <div class="mini-card">
+                <h4>1. Vận hành sản phẩm (Product Operation — 5 yếu tố)</h4>
+                <ul>
+                  <li><strong>Tính chính xác (Correctness):</strong> Đầu ra đúng, đủ, cập nhật (up-to-dateness), sẵn sàng đúng thời gian yêu cầu.</li>
+                  <li><strong>Độ tin cậy (Reliability):</strong> Tỷ lệ lỗi tối đa cho phép khi cung cấp dịch vụ (MTBF, khả năng không sập).</li>
+                  <li><strong>Tính hiệu quả (Efficiency):</strong> Tối ưu tài nguyên phần cứng (CPU MIPS/MHz, RAM/Disk MB/GB, băng thông Mbps, pin).</li>
+                  <li><strong>Tính toàn vẹn (Integrity):</strong> Bảo mật, phân quyền truy cập, ngăn chặn truy cập/sửa đổi dữ liệu trái phép.</li>
+                  <li><strong>Khả năng sử dụng (Usability):</strong> Dễ học, dễ thao tác, tốn ít thời gian đào tạo nhân viên mới.</li>
+                </ul>
+              </div>
+              <div class="mini-card">
+                <h4>2. Rà soát sản phẩm (Product Revision — 3 yếu tố)</h4>
+                <ul>
+                  <li><strong>Khả năng bảo trì (Maintainability):</strong> Mức nỗ lực cần thiết để khoanh vùng nguyên nhân lỗi, sửa code và xác nhận sửa thành công (nhờ cấu trúc module rõ, tài liệu nội bộ tốt).</li>
+                  <li><strong>Tính linh hoạt (Flexibility):</strong> Công sức (man-day) để sửa đổi/mở rộng phần mềm thích nghi với nghiệp vụ hoặc khách hàng mới.</li>
+                  <li><strong>Khả năng kiểm thử được (Testability):</strong> Hỗ trợ tester dễ kiểm tra (xuất kết quả trung gian, log chẩn đoán tự động, cấu trúc tách rời dễ gắn stub/driver).</li>
+                </ul>
+              </div>
+              <div class="mini-card">
+                <h4>3. Chuyển giao sản phẩm (Product Transition — 3 yếu tố)</h4>
+                <ul>
+                  <li><strong>Tính khả chuyển / Lưu động (Portability):</strong> Dễ thích nghi khi chuyển sang phần cứng hoặc hệ điều hành/môi trường đám mây khác.</li>
+                  <li><strong>Khả năng tái sử dụng (Reusability):</strong> Đem các module của dự án này sang sử dụng trong dự án mới giúp tiết kiệm chi phí/thời gian.</li>
+                  <li><strong>Khả năng tương tác / Cộng tác (Interoperability):</strong> Dễ dàng kết nối, trao đổi dữ liệu qua giao diện/API chuẩn với các hệ thống bên ngoài.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="callout purple">
+              <div class="callout-title">🏆 Kiến thức Chuẩn &amp; Chứng chỉ bổ trợ câu hỏi Lý thuyết Đề thi RIPT (CMM &amp; ISO 9000:2015)</div>
+              <div class="grid-2">
+                <div>
+                  <strong>5 Mức trưởng thành năng lực quy trình CMM / CMMI:</strong>
+                  <ol>
+                    <li><strong>Mức 1 – Khởi đầu (Initial):</strong> Quy trình tự phát, hỗn loạn, thành công phụ thuộc nỗ lực cá nhân.</li>
+                    <li><strong>Mức 2 – Lặp lại được (Repeatable / Managed):</strong> Đã quản lý dự án cơ bản (chi phí, lịch biểu, yêu cầu), lặp lại được thành công trên dự án tương tự.</li>
+                    <li><strong>Mức 3 – Đã định nghĩa (Defined):</strong> Quy trình phát triển &amp; SQA được chuẩn hóa, tài liệu hóa thống nhất ở cấp toàn tổ chức.</li>
+                    <li><strong>Mức 4 – Quản lý định lượng (Quantitatively Managed):</strong> Đo lường và kiểm soát chất lượng quy trình/sản phẩm bằng số liệu thống kê.</li>
+                    <li><strong>Mức 5 – Tối ưu hóa (Optimizing):</strong> Cải tiến quy trình liên tục dựa trên phản hồi định lượng và đổi mới công nghệ/phòng ngừa lỗi gốc.</li>
+                  </ol>
+                </div>
+                <div>
+                  <strong>Các nguyên tắc Quản lý chất lượng cốt lõi theo ISO 9000:2015:</strong>
+                  <ul>
+                    <li><strong>Hướng vào khách hàng (Customer Focus):</strong> Thấu hiểu nhu cầu hiện tại &amp; tương lai của khách hàng để vượt mong đợi.</li>
+                    <li><strong>Sự lãnh đạo (Leadership):</strong> Lãnh đạo thiết lập thống nhất mục đích, định hướng và văn hóa chất lượng.</li>
+                    <li><strong>Sự tham gia của mọi người (Engagement of People):</strong> Nhân sự các cấp có năng lực, được trao quyền.</li>
+                    <li><strong>Tiếp cận theo quá trình (Process Approach):</strong> Quản lý các hoạt động như những quy trình liên kết chặt chẽ đầu vào – đầu ra.</li>
+                    <li><strong>Cải tiến liên tục (Improvement)</strong> &amp; <strong>Quyết định dựa trên bằng chứng (Evidence-based)</strong> &amp; <strong>Quản lý mối quan hệ</strong>.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 1.5 Yếu tố lập kế hoạch & Phương pháp áp vào Tiểu luận Dự án -->
+          <article class="section-card" data-cat="method">
+            <h3>1.5 Yếu tố lập kế hoạch SQA &amp; Phương pháp viết Tiểu luận Chương 1 áp vào Dự án <span class="badge badge-method">Phương pháp làm bài</span></h3>
+            <p>Theo Slide 48, khi lập kế hoạch SQA cho dự án, cần xác định danh sách hoạt động, thời gian, loại SQA, nhân sự và tài nguyên sửa lỗi dựa trên <strong>4 yếu tố dự án</strong> (Độ lớn; Độ phức tạp kỹ thuật; Phạm vi tái sử dụng; Hậu quả nếu lỗi) và <strong>4 yếu tố nhóm</strong> (Trình độ chuyên môn; Kinh nghiệm miền nghiệp vụ; Sự hỗ trợ chuyên gia; Tỷ lệ thành viên mới).</p>
+
+            <div class="callout amber">
+              <div class="callout-title">✍️ Công thức ăn trọn điểm câu Tiểu luận: "Xác định các vấn đề chất lượng trọng tâm của dự án của em"</div>
+              <ol>
+                <li><strong>Bước 1 – Chọn 4–5 tiêu chí McCall đắt giá nhất của dự án:</strong> Đừng liệt kê suông cả 11 tiêu chí! Hãy chọn đúng tiêu chí sống còn gắn với nghiệp vụ dự án:
+                  <ul>
+                    <li>Với <strong>MeetingMind</strong>: <em>Correctness</em> (chép lời AI &amp; khớp mốc giây câu thoại), <em>Integrity</em> (phân quyền RBAC Thư ký/PM/Thành viên, khóa sửa khi Chờ duyệt/Đã duyệt), <em>Interoperability</em> (đồng bộ hai chiều Trello ~15s &amp; gửi bot Telegram), <em>Reliability &amp; Idempotency</em> (tải lại tệp hoặc bấm Duyệt nhiều lần không sinh trùng Task).</li>
+                    <li>Với <strong>S-School</strong>: <em>Integrity</em> (<code>NFR-01, NFR-02</code> đúng trường/lớp/môn, ký số học bạ 4 cấp không vượt cấp), <em>Correctness</em> (<code>BR-05</code> tính học phí trừ miễn giảm/hoàn bù chính xác tuyệt đối), <em>Efficiency</em> (<code>NFR-04</code> API &lt; 2s), <em>Maintainability/Traceability</em> (<code>NFR-03</code> lưu vết người ký và lịch sử sửa điểm).</li>
+                  </ul>
+                </li>
+                <li><strong>Bước 2 – Chỉ ra nguyên nhân gây lỗi dễ xảy ra nhất (trong 9 nguyên nhân Slide 24):</strong> Ví dụ lỗi đặc tả chưa quy định biên (điểm lẻ/điểm trống ở S-School, hoặc xung đột đồng bộ đồng thời Trello ở MeetingMind).</li>
+                <li><strong>Bước 3 – Đề xuất cặp giải pháp Verification + Validation:</strong> Rà soát đặc tả bằng Checklist sớm + Kiểm thử hộp đen/hộp trắng trên từng luồng.</li>
+              </ol>
+            </div>
+          </article>
+
+          <div class="page-nav-footer">
+            <button class="btn-action" onclick="navigateTo('tong-quan')">← Tổng quan &amp; Chiến lược thi</button>
+            <button class="btn-action btn-primary" onclick="navigateTo('chuong-2')">Chương 2: ĐBCL với Vòng đời PTPM →</button>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 2: CHƯƠNG 2 — ĐẢM BẢO CHẤT LƯỢNG VỚI MÔ HÌNH VÒNG ĐỜI PTPM
+             =================================================================== -->
+        <section class="page-view" id="chuong-2" data-title="Chương 2: Đảm bảo chất lượng với mô hình vòng đời phát triển phần mềm">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-meta-tag">Chương 2 • Slide 49 – 150</span>
+              <h2>Đảm bảo chất lượng với Mô hình vòng đời phát triển phần mềm</h2>
+              <p>6 mô hình SDLC (Waterfall, V-Model, Prototype, Spiral, RUP, Agile Scrum/Kanban), các hoạt động SQA từ Hợp đồng đến Code và Tổng quan toàn diện về Kiểm thử phần mềm.</p>
+            </div>
+          </div>
+
+          <div class="content-filter-bar">
+            <span style="font-size:0.82rem;font-weight:700;color:var(--text-muted);">Lọc nội dung:</span>
+            <button class="filter-chip active" data-filter="all">Tất cả</button>
+            <button class="filter-chip" data-filter="theory">Lý thuyết SDLC &amp; Kiểm thử</button>
+            <button class="filter-chip" data-filter="practice">So sánh &amp; Thực hành</button>
+            <button class="filter-chip" data-filter="method"> Vận dụng giải đề thi</button>
+          </div>
+
+          <!-- 2.1 Các mô hình SDLC -->
+          <article class="section-card" data-cat="theory">
+            <h3>2.1 Các Mô hình Vòng đời Phát triển Phần mềm (SDLC) <span class="badge badge-theory">Lý thuyết</span></h3>
+            <p>Vòng đời phần mềm (SDLC) kéo dài từ khi hình thành ý tưởng đáp ứng yêu cầu, phân tích, thiết kế, lập trình, kiểm thử, vận hành/bảo trì (khắc phục, thích ứng, hoàn thiện) cho đến khi loại bỏ. Trên thực tế, lỗi xảy ra mọi nơi và khách hàng thường thay đổi yêu cầu nên tiến trình PTPM hiện đại mang bản chất <strong>lặp (iterative workflows)</strong>.</p>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Mô hình</th>
+                    <th>Đặc điểm cốt lõi &amp; Cấu trúc pha</th>
+                    <th>Ưu điểm</th>
+                    <th>Nhược điểm &amp; Khi nào áp dụng</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Thác nước (Waterfall)</strong></td>
+                    <td>Tuyến tính tuần tự, các pha <strong>không giao nhau, không lặp lại</strong>. Đầu ra pha trước là đầu vào pha sau. Sau khi bàn giao (signed off), chỉ mở lại qua quy trình thay đổi chính thức.</td>
+                    <td>Cấu trúc rõ ràng, lập kế hoạch &amp; thiết kế sớm, kiểm soát tài liệu chặt ở từng mốc.</td>
+                    <td>Phụ thuộc yêu cầu cố định từ đầu; phát hiện lỗi hệ thống muộn ("Big Bang"). Phù hợp dự án yêu cầu cực kỳ ổn định, rõ ràng.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Mô hình chữ V (V-Model)</strong></td>
+                    <td>Mở rộng thác nước bằng cách gắn <strong>từng pha phát triển (nhánh trái) với một cấp độ kiểm thử tương ứng (nhánh phải)</strong> thông qua thiết kế kiểm thử sớm.</td>
+                    <td>Lên kế hoạch &amp; thiết kế Test Case từ rất sớm ngay khi viết SRS/Design; ngăn lỗi dây chuyền.</td>
+                    <td>Vẫn kém linh hoạt nếu thay đổi yêu cầu liên tục giữa chừng. Rất hợp dự án yêu cầu độ tin cậy/SQA cao.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Bản mẫu (Prototyping)</strong></td>
+                    <td>Xây dựng nhanh các nguyên mẫu giao diện/tính năng đưa khách hàng dùng thử, lấy phản hồi lặp lại cho đến khi chốt yêu cầu.</td>
+                    <td>Khách hàng tham gia tích cực; phát hiện sớm chức năng thiếu/khó dùng ("look and feel").</td>
+                    <td>Khách hàng dễ tưởng làm PM nhanh nên đổi ý liên tục; khó chốt tiến độ/ngân sách; dev dễ giao luôn bản mẫu sơ sài. Dùng khi KH chưa diễn đạt rõ yêu cầu hoặc cần PoC/Demo.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Xoắn ốc (Spiral)</strong></td>
+                    <td>Kết hợp Bản mẫu + Thác nước + <strong>Phân tích rủi ro</strong> ở mọi vòng xoắn (4 góc: Lập kế hoạch → Phân tích rủi ro → Kỹ thuật → Khách hàng đánh giá). Bán kính = chi phí tích lũy.</td>
+                    <td>Kiểm soát rủi ro cực tốt (nếu rủi ro không giảm được thì dừng ngay để tránh lỗ lớn).</td>
+                    <td>Chi phí cao, đòi hỏi chuyên gia phân tích rủi ro giỏi. Chỉ hợp dự án quy mô lớn, phức tạp, trọng yếu.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>5. Tiến trình thống nhất (RUP / UP)</strong></td>
+                    <td>Lặp và tăng trưởng qua <strong>4 pha</strong>: <em>Khởi đầu (Inception: 10–20% UC, domain model sơ bộ)</em> → <em>Chi tiết hóa (Elaboration: 80% UC, chốt kiến trúc)</em> → <em>Xây dựng (Construction: code hoàn chỉnh)</em> → <em>Chuyển giao (Transition: Alpha/Beta, đào tạo)</em>.</td>
+                    <td>Giải quyết rủi ro kiến trúc sớm ở Elaboration; kết hợp chặt UML/Use Case và kiểm thử sau mỗi bước lặp.</td>
+                    <td>Quy trình khá nặng về vai trò và tài liệu nếu áp vào nhóm quá nhỏ.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>6. Agile (Scrum &amp; Kanban)</strong></td>
+                    <td>Chia dự án thành các vòng lặp ngắn <strong>Sprint (1–4 tuần)</strong>; bàn giao phần mềm chạy được liên tục, đón nhận thay đổi kể cả giai đoạn muộn.</td>
+                    <td>Thích ứng thay đổi cực nhanh, minh bạch tiến độ (Daily Scrum, bảng Kanban), tỷ lệ thành công thực tế cao.</td>
+                    <td>Rủi ro khi dự án quá lớn/phân tán, khách hàng thiếu cam kết phối hợp hàng ngày, hoặc dev thiếu kinh nghiệm.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Sơ đồ SVG V-Model trực quan -->
+            <div class="diagram-box">
+              <p style="font-weight:700;margin-bottom:0.5rem;color:var(--brand-primary);">Sơ đồ ánh xạ Mô hình chữ V (V-Model — Slide 65): Thiết kế kiểm thử song hành cùng Thiết kế hệ thống</p>
+              <svg viewBox="0 0 820 260" width="780" height="245" role="img" aria-label="Sơ đồ V-Model">
+                <defs>
+                  <marker id="arrowV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+                  </marker>
+                </defs>
+                <!-- Left branch -->
+                <rect x="20" y="15" width="190" height="38" rx="8" fill="#1e40af"/><text x="115" y="39" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">1. Phân tích Yêu cầu (SRS)</text>
+                <rect x="75" y="70" width="190" height="38" rx="8" fill="#1d4ed8"/><text x="170" y="94" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">2. Thiết kế Hệ thống</text>
+                <rect x="130" y="125" width="190" height="38" rx="8" fill="#2563eb"/><text x="225" y="149" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">3. Thiết kế Kiến trúc</text>
+                <rect x="185" y="180" width="190" height="38" rx="8" fill="#3b82f6"/><text x="280" y="204" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">4. Thiết kế Module chi tiết</text>
+                <!-- Bottom -->
+                <rect x="330" y="222" width="160" height="32" rx="8" fill="#0f172a"/><text x="410" y="243" fill="#38bdf8" font-size="12" font-weight="800" text-anchor="middle">5. Lập trình (Coding)</text>
+                <!-- Right branch -->
+                <rect x="610" y="15" width="190" height="38" rx="8" fill="#047857"/><text x="705" y="39" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">Kiểm thử Chấp nhận (UAT)</text>
+                <rect x="555" y="70" width="190" height="38" rx="8" fill="#059669"/><text x="650" y="94" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">Kiểm thử Hệ thống</text>
+                <rect x="500" y="125" width="190" height="38" rx="8" fill="#10b981"/><text x="595" y="149" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">Kiểm thử Tích hợp</text>
+                <rect x="445" y="180" width="190" height="38" rx="8" fill="#34d399"/><text x="540" y="204" fill="#064e3b" font-size="12" font-weight="700" text-anchor="middle">Kiểm thử Đơn vị (Unit Test)</text>
+                <!-- Horizontal dashed links -->
+                <line x1="215" y1="34" x2="602" y2="34" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrowV)"/>
+                <text x="410" y="28" fill="#1d4ed8" font-size="11" font-weight="600" text-anchor="middle">Thiết kế UAT Test</text>
+                <line x1="270" y1="89" x2="547" y2="89" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrowV)"/>
+                <text x="410" y="83" fill="#1d4ed8" font-size="11" font-weight="600" text-anchor="middle">Thiết kế System Test</text>
+                <line x1="325" y1="144" x2="492" y2="144" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrowV)"/>
+                <text x="410" y="138" fill="#1d4ed8" font-size="11" font-weight="600" text-anchor="middle">Thiết kế Integration Test</text>
+                <line x1="380" y1="199" x2="438" y2="199" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrowV)"/>
+              </svg>
+            </div>
+
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>⚡ 4 Giá trị Tuyên ngôn Agile (2001)</h4>
+                <ol>
+                  <li><strong>Cá nhân và sự tương tác</strong> hơn là quy trình và công cụ.</li>
+                  <li><strong>Phần mềm chạy tốt</strong> hơn là tài liệu toàn diện.</li>
+                  <li><strong>Cộng tác với khách hàng</strong> hơn là đàm phán hợp đồng.</li>
+                  <li><strong>Phản hồi với sự thay đổi</strong> hơn là bám cứng theo kế hoạch.</li>
+                </ol>
+              </div>
+              <div class="mini-card">
+                <h4>🏃 Scrum vs Kanban trong Agile</h4>
+                <ul>
+                  <li><strong>Scrum:</strong> Chia theo <em>Sprint</em>; khởi đầu từ <em>Product Backlog</em> → chọn ra <em>Sprint Backlog</em>; 3 vai trò: <strong>Product Owner</strong> (đại diện KH chốt tính năng), <strong>Scrum Master</strong> (hỗ trợ quy trình), <strong>Dev Team</strong> (tự tổ chức); họp <em>Daily Scrum</em> ngắn mỗi ngày.</li>
+                  <li><strong>Kanban:</strong> Trực quan hóa luồng công việc liên tục trên bảng cột (Cần làm → Đang làm → [Bị chặn] → Đã hoàn thành) trên Jira, Trello... (chính là mô hình bảng Task của dự án <strong>MeetingMind</strong>!).</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2.2 Các hoạt động SQA xuyên suốt vòng đời -->
+          <article class="section-card" data-cat="theory">
+            <h3>2.2 Các Hoạt động Đảm bảo Chất lượng xuyên suốt các pha (Slide 97–105) <span class="badge badge-theory">Hay hỏi thi</span></h3>
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>1. SQA Hợp đồng (2 giai đoạn bắt buộc)</h4>
+                <ul>
+                  <li><strong>GĐ 1 – Rà soát bản dự thảo đề xuất</strong> (trước khi gửi KH tiềm năng): Kiểm tra tài liệu yêu cầu KH, diễn giải yêu cầu, ước lượng chi phí/tài nguyên, hợp đồng nhà thầu phụ.</li>
+                  <li><strong>GĐ 2 – Rà soát bản dự thảo hợp đồng</strong> (trước khi đặt bút ký): Đối chiếu mọi thỏa thuận &amp; thay đổi phát sinh trong lúc đàm phán thương thảo.</li>
+                </ul>
+              </div>
+              <div class="mini-card">
+                <h4>2. SQA Đặc tả yêu cầu (6 nội dung cốt lõi)</h4>
+                <ul>
+                  <li><strong>(1) Chức năng</strong> + <strong>5 khía cạnh Phi chức năng:</strong> (2) Khả năng chịu tải (VD: 100 user đồng thời), (3) Mục đích sử dụng (Intended use), (4) Tính tin cậy (thời gian chạy tốt trước bảo trì), (5) Tính an toàn, (6) Tính bảo mật.</li>
+                  <li><strong>Công cụ SQA đặc tả:</strong> Tài liệu quy trình lấy yêu cầu (gặp end-user, trưởng bộ phận, quản lý), Chuẩn/Template, và <strong>Checklist</strong>.</li>
+                </ul>
+              </div>
+              <div class="mini-card">
+                <h4>3. SQA Phân tích &amp; Thiết kế (17 thành phần)</h4>
+                <ul>
+                  <li><strong>Thiết kế mức cao (HLD):</strong> Kiến trúc tổng thể (số tầng, microservice, CSDL, bảo mật, chịu lỗi, chịu tải, đồng thời, kết nối).</li>
+                  <li><strong>Thiết kế chi tiết (LLD):</strong> Từng màn hình, báo cáo, bảng dữ liệu, đặc tả đơn vị chương trình &amp; thiết kế kiểm thử.</li>
+                </ul>
+              </div>
+              <div class="mini-card">
+                <h4>4. SQA Lập trình &amp; Bảo trì</h4>
+                <ul>
+                  <li>Áp dụng <strong>Coding Conventions</strong> (đặt tên, cấu trúc, chú thích, xử lý ngoại lệ) + Unit Test kế hoạch sớm.</li>
+                  <li><strong>Quản lý thay đổi (Change Management) &amp; Quản lý cấu hình (SCM):</strong> Ngăn ngừa thay đổi tự phát gây lỗi hồi quy.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2.3 Tổng quan kiểm thử phần mềm -->
+          <article class="section-card" data-cat="practice">
+            <h3>2.3 Tổng quan Kiểm thử Phần mềm &amp; Phân loại 4 chiều <span class="badge badge-practice">Lý thuyết &amp; Thực hành</span></h3>
+            <ul>
+              <li><strong>Định nghĩa Glenford Myers:</strong> <em>"Kiểm thử là quá trình vận hành chương trình với mục đích tìm ra lỗi"</em> (chứ không chỉ để chứng minh chương trình chạy đúng! Ví dụ máy ATM cho rút tối đa 250$: test 50$, 150$, 250$ chỉ chứng minh chạy được; phải test <strong>300$</strong> mới phát hiện lỗi máy vẫn nhả tiền quá hạn mức!).</li>
+              <li><strong>Chi phí sửa lỗi theo giai đoạn (Capers Jones, Slide 114):</strong> 85% lỗi được đưa vào từ pha phân tích/thiết kế/coding; sửa lúc Coding/Unit Test chỉ tốn <code>$25 – $130</code>, sang System/Field Test vọt lên <code>$250 – $1,000</code>, và khi đã <strong>Post-Release (bàn giao thực tế) vọt lên <code>$14,000</code></strong>!</li>
+              <li><strong>3 Nguyên tắc vàng của kiểm thử (Slide 120):</strong> (1) Mọi bài test phải truy vết được về yêu cầu khách hàng; (2) Lên kế hoạch kiểm thử từ rất sớm; (3) Ưu tiên theo rủi ro dựa trên <strong>Nguyên lý Pareto 80/20</strong> (80% lỗi tập trung ở 20% module phức tạp nhất).</li>
+            </ul>
+
+            <h4>Bảng đối chiếu Chiến lược &amp; Phương pháp kiểm thử (Rất hay ra câu hỏi so sánh!)</h4>
+            <div class="grid-2">
+              <div class="table-wrap" style="margin:0;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Tiêu chí</th>
+                      <th>Kiểm thử Thủ công (Manual)</th>
+                      <th>Kiểm thử Tự động (Automation)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Ưu điểm</strong></td>
+                      <td>Linh hoạt kiểm thử khám phá (Exploratory), đánh giá trực quan UI/UX tốt, chi phí ban đầu thấp, đổi nhỏ không tốn công sửa script.</td>
+                      <td>Chạy lặp lại nhanh, chính xác, không nhàm chán/nhầm lẫn do con người; tiết kiệm chi phí dài hạn; bắt buộc cho Load/Performance test.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Nhược điểm</strong></td>
+                      <td>Tốn thời gian khi regression mỗi đợt release, dễ sai sót chủ quan, khó tái sử dụng, không làm được tải lớn.</td>
+                      <td>Chi phí đầu tư công cụ &amp; viết/bảo trì script ban đầu cao; không thể tự động hóa 100% mọi đánh giá cảm quan.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="table-wrap" style="margin:0;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Tiêu chí</th>
+                      <th>Kiểm thử Tĩnh (Static Testing)</th>
+                      <th>Kiểm thử Động (Dynamic Testing)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Thực thi code?</strong></td>
+                      <td><strong>KHÔNG chạy code.</strong> Kiểm tra tài liệu, thiết kế, mã nguồn qua Checklist / công cụ quét tĩnh.</td>
+                      <td><strong>CÓ chạy chương trình</strong> với dữ liệu đầu vào cụ thể để đối chiếu đầu ra thực tế.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Thời điểm &amp; Bản chất</strong></td>
+                      <td>Giai đoạn sớm (trước khi deploy code), thuộc hoạt động <em>Verification</em> (Walkthrough, Inspection, Static Analysis).</td>
+                      <td>Giai đoạn sau khi đã có module/hệ thống chạy được (Unit, Integration, System, UAT).</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <h4>Cấu trúc Ca kiểm thử (Test Case) &amp; Thiết kế theo thứ tự thực hiện (Slide 142–143)</h4>
+            <ul>
+              <li><strong>Bộ 3 thành phần bắt buộc của 1 Test Case:</strong> <code>{ Tập dữ liệu đầu vào (Input), Thứ tự các bước thực hiện (Execution Steps), Tập kết quả kỳ vọng (Expected Output) }</code>.</li>
+              <li><strong>Kiểm thử nối tầng (Cascading):</strong> TC sau dựa trên kết quả của TC trước → ngắn gọn, nhưng <em>TC đầu sai sẽ kéo hàng loạt TC sau sai theo</em>.</li>
+              <li><strong>Kiểm thử độc lập (Independent):</strong> Mỗi TC tự thiết lập đủ tiền điều kiện, chạy bất cứ lúc nào không phụ thuộc thứ tự → tin cậy cao nhưng cồng kềnh, tốn công thiết kế/bảo trì hơn.</li>
+              <li><strong>5 Lưu ý &amp; 6 Hạn chế cốt lõi (Slide 149–150):</strong> Chất lượng PM do khâu <em>thiết kế</em> quyết định chứ không phải khâu test; Tester nên độc lập với Dev; Khi thêm TC mới phải chạy hồi quy các TC cũ; <strong>Không bao giờ có thể tìm ra 100% lỗi</strong> hay chứng minh đặc tả/tool test đúng tuyệt đối.</li>
+            </ul>
+          </article>
+
+          <div class="page-nav-footer">
+            <button class="btn-action" onclick="navigateTo('chuong-1')">← Chương 1: Tổng quan ĐBCLPM</button>
+            <button class="btn-action btn-primary" onclick="navigateTo('chuong-3')">Chương 3: Hoạt động Rà soát →</button>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 3: CHƯƠNG 3 — HOẠT ĐỘNG RÀ SOÁT (REVIEWS)
+             =================================================================== -->
+        <section class="page-view" id="chuong-3" data-title="Chương 3: Hoạt động rà soát (Reviews)">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-meta-tag">Chương 3 • Slide 151 – 191</span>
+              <h2>Hoạt động Rà soát (Reviews) trong Dự án Phần mềm</h2>
+              <p>Định nghĩa IEEE, Rà soát chính thức (Formal Design Reviews), Rà soát ngang hàng (Inspection vs Walkthrough), Ý kiến chuyên gia, 4 độ đo hiệu quả và Hệ thống Checklist thực hành bắt lỗi tài liệu dự án.</p>
+            </div>
+          </div>
+
+          <!-- 3.1 Mục tiêu rà soát -->
+          <article class="section-card" data-cat="theory">
+            <h3>3.1 Định nghĩa &amp; Mục tiêu Trực tiếp – Gián tiếp của Rà soát <span class="badge badge-theory">Lý thuyết</span></h3>
+            <p><strong>Định nghĩa IEEE (1990):</strong> Rà soát là một quá trình hoặc cuộc họp trong đó một sản phẩm công việc (hoặc tập sản phẩm) được trình bày trước các thành viên dự án, quản lý, người dùng, khách hàng và các bên liên quan nhằm <strong>lấy ý kiến phê bình và phê chuẩn</strong>. (Con người thường có "điểm mù" không tự thấy lỗi của chính mình tạo ra nên bắt buộc cần góc nhìn độc lập).</p>
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>🎯 4 Mục tiêu Trực tiếp</h4>
+                <ol>
+                  <li>Phát hiện sớm các lỗi phân tích và thiết kế.</li>
+                  <li>Nhận diện các rủi ro mới phát sinh của dự án.</li>
+                  <li>Phát hiện sự sai lệch so với biểu mẫu (template), chuẩn, thủ tục và quy ước.</li>
+                  <li>Ra quyết định <strong>phê chuẩn (approve)</strong> sản phẩm phân tích/thiết kế để chuyển sang công đoạn tiếp theo.</li>
+                </ol>
+              </div>
+              <div class="mini-card">
+                <h4>🌱 2 Mục tiêu Gián tiếp</h4>
+                <ol>
+                  <li>Tạo diễn đàn trao đổi, lan tỏa kiến thức chuyên môn và kinh nghiệm kỹ thuật giữa các thành viên.</li>
+                  <li>Ghi nhận thống kê các lỗi phân tích/thiết kế làm cơ sở dữ liệu lịch sử để cải tiến quy trình và phòng ngừa lỗi trong tương lai.</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3.2 Các hình thức rà soát & Bảng so sánh 3 cột chuẩn Slide 172-173 -->
+          <article class="section-card" data-cat="practice">
+            <h3>3.2 Ba Hình thức Rà soát &amp; Bảng So sánh Toàn diện (Slide 155–173) <span class="badge badge-exam">Câu hỏi tủ Đề thi</span></h3>
+            <p>Có 3 phương pháp xem xét tài liệu: <strong>(1) Rà soát thiết kế chính thức (Formal Design Reviews - DRs)</strong>, <strong>(2) Rà soát ngang hàng (Peer Reviews: gồm Inspection &amp; Walkthrough)</strong>, và <strong>(3) Ý kiến chuyên gia (Expert Opinion)</strong>.</p>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tiêu chí so sánh</th>
+                    <th>Rà soát chính thức (Formal Design Reviews - DRs)</th>
+                    <th>Thanh tra / Kiểm định (Inspection - Peer Review)</th>
+                    <th>Đi xuyên suốt (Walkthrough - Peer Review)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Thẩm quyền phê duyệt</strong></td>
+                    <td><strong>Là hình thức DUY NHẤT có thẩm quyền phê duyệt chính thức</strong> sản phẩm thiết kế qua mốc dự án (DPR, SRSR, PDR, DBDR, TPR, PRR...).</td>
+                    <td>Không dùng để ký nghiệm thu mốc dự án; tập trung tìm lỗi sâu &amp; thu thập dữ liệu cải tiến quy trình.</td>
+                    <td>Không chính thức phê duyệt; tập trung tìm lỗi nhanh và chia sẻ sự hiểu biết chung về tài liệu.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Người chủ trì (Leader)</strong></td>
+                    <td>Người đứng đầu kỹ nghệ PM hoặc cấp cao, thâm niên ≥ Project Leader, <strong>nằm ngoài đội dự án</strong>.</td>
+                    <td><strong>Moderator (Điều phối viên)</strong> ngang hàng, ngoài nhóm trực tiếp, <strong>bắt buộc được đào tạo bài bản</strong>.</td>
+                    <td>Review Leader / Người tổ chức ngang hàng, không cần đào tạo điều phối chuyên sâu.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Thành phần chuyên gia (3–5 người)</strong></td>
+                    <td>Lãnh đạo cấp cao, chuyên gia kỹ thuật ngoài dự án, Project Leader và <strong>đại diện khách hàng</strong>.</td>
+                    <td>Ngang hàng: Tác giả + <strong>Nhà thiết kế (Designer), Trưởng nhóm Lập trình (Coder), Trưởng nhóm Kiểm thử (Tester)</strong>.</td>
+                    <td>Ngang hàng: Tác giả + <strong>Người giám sát tiêu chuẩn, Chuyên gia bảo trì, Đại diện người dùng</strong>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Người trình bày (Presenter)</strong></td>
+                    <td>Đại diện nhóm phát triển trình diễn ngắn gọn tài liệu thiết kế.</td>
+                    <td>Do Moderator chỉ định, <strong>KHÔNG NÊN là tác giả</strong> (thường chọn coder sẽ code theo thiết kế đó để kiểm tra độ dễ hiểu).</td>
+                    <td>Chính <strong>Tác giả (Author)</strong> am hiểu tài liệu nhất đứng ra trình bày tổng quan và dẫn dắt từng đoạn.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Chuẩn bị &amp; Cơ sở hạ tầng</strong></td>
+                    <td>Đọc kỹ tài liệu trước, lập danh sách bình luận; nhóm dev chuẩn bị bài trình bày &amp; checklist.</td>
+                    <td><strong>Rất tỉ mỉ, nghiêm ngặt:</strong> Bắt buộc có <strong>Checklist chính thức</strong>, đào tạo bài bản, thu thập số liệu lỗi hình thức; mọi thành viên đọc và ghi chú lỗi trước khi họp.</td>
+                    <td><strong>Đơn giản, nhẹ nhàng:</strong> Có họp tổng quan (overview), thành viên đọc lướt đoạn sẽ review, không bắt buộc checklist hay thu thập thống kê lỗi hình thức.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Kết quả đầu ra &amp; Hậu rà soát</strong></td>
+                    <td>Báo cáo DR + 1 trong 3 quyết định: <strong>(1) Phê duyệt đầy đủ, (2) Phê duyệt từng phần, (3) Từ chối phê duyệt</strong> + Theo dõi sửa lỗi.</td>
+                    <td>2 báo cáo (Phát hiện lỗi &amp; Tóm tắt phiên) gửi <strong>CAB</strong> phân tích cải tiến + Scribe ghi lỗi + Bám sát xác nhận sửa hết lỗi.</td>
+                    <td>Báo cáo đánh giá ngắn gọn ghi nhận vị trí/mô tả lỗi phát hiện trên tài liệu để tác giả tự chỉnh sửa.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>⏱️ Quy tắc Vàng &amp; 4 Độ đo hiệu quả Peer Review (Slide 168–169)</h4>
+                <ul>
+                  <li><strong>Quy tắc thời gian:</strong> Mỗi phiên họp Peer Review <strong>không vượt quá 2 giờ</strong> và lịch rà soát một đợt không kéo dài quá 2 ngày (để giữ sự tập trung cao độ).</li>
+                  <li><strong>4 Độ đo hiệu suất:</strong> (1) Số giờ công trung bình để tìm ra 1 lỗi; (2) Mật độ phát hiện thiếu sót (Số lỗi / trang tài liệu); (3) Hiệu năng phát hiện lỗi nội bộ (trước khi lọt sang kiểm thử động); (4) <em>Peer review coverage</em> (% tài liệu &amp; code đã qua rà soát).</li>
+                </ul>
+              </div>
+              <div class="mini-card">
+                <h4>🧠 Khi nào dùng Ý kiến chuyên gia (Expert Opinion — Slide 171)?</h4>
+                <p>Hữu ích trong 4 tình huống tổ chức không tự lập được hội đồng rà soát mạnh:</p>
+                <ol>
+                  <li>Nội bộ thiếu hiểu biết sâu về lĩnh vực/công nghệ chuyên biệt mới.</li>
+                  <li>Tạm thời thiếu nhân sự chuyên nghiệp rảnh để lập đội review.</li>
+                  <li>Các chuyên gia cấp cao trong nội bộ bất đồng quan điểm, cần trọng tài độc lập.</li>
+                  <li>Tổ chức quy mô quá nhỏ không đủ số lượng ứng viên lập nhóm review 3–5 người.</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3.3 Hệ thống Checklist rà soát thực tế -->
+          <article class="section-card" data-cat="method">
+            <h3>3.3 Hệ thống Checklist Rà soát Thực chiến trong Dự án (Slide 174–191) <span class="badge badge-method">Áp vào Tiểu luận Rà soát Dự án</span></h3>
+            <p>Khi đề thi yêu cầu: <em>"Hãy thực hiện rà soát tài liệu đặc tả / thiết kế / kế hoạch kiểm thử của dự án nhóm em và chỉ ra các vấn đề chất lượng"</em>, hãy chiếu trực tiếp theo bộ Checklist chuẩn sau:</p>
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>📋 Checklist Rà soát Phân tích Yêu cầu &amp; Thiết kế</h4>
+                <ul>
+                  <li>Miền thông tin, biên dữ liệu và kiểu dữ liệu đã đầy đủ, nhất quán, không mâu thuẫn chưa?</li>
+                  <li>Các giao diện bên trong &amp; tích hợp bên ngoài (Trello, Telegram, Dịch vụ ký số) đã đặc tả rõ xử lý khi timeout/mất mạng chưa?</li>
+                  <li>Mọi yêu cầu có <strong>truy vết ngược</strong> (<code>BR ↔ FR ↔ UC</code>) và có <strong>tiêu chí kiểm chứng (Acceptance/Validation Criteria)</strong> định lượng được không? (VD: <code>NFR-04</code> của S-School ghi "&lt; 2 giây" nhưng chưa quy định bao nhiêu người dùng đồng thời → phát hiện rà soát cực chuẩn!).</li>
+                  <li>Thiết kế CSDL đã chuẩn hóa khóa chính, khóa ngoại, index và ràng buộc duy nhất (như <code>idempotencyKey</code>, <code>reviewItemId</code>) chưa?</li>
+                </ul>
+              </div>
+              <div class="mini-card">
+                <h4>🧪 Checklist Rà soát Code, Thủ tục Kiểm thử &amp; Bảo trì</h4>
+                <ul>
+                  <li><strong>Code Review:</strong> Tuân thủ Coding Convention? Chú thích giải thích <em>"tại sao"</em> chứ không lặp lại lệnh? Xử lý đầy đủ ngoại lệ? Hàm có quá dài/nhiều nhánh rẽ không?</li>
+                  <li><strong>Test Case Review:</strong> Đã phủ hết mọi FR/BR và mọi luồng độc lập chưa? Có đủ cả Hộp đen, Hộp trắng, Giá trị biên và Xử lý lỗi (Negative test) chưa? Mỗi TC có mã định danh và Kết quả mong đợi rõ ràng chưa?</li>
+                  <li><strong>Bảo trì (Change Review — áp cho Phần III đề thi!):</strong> Đã đánh giá <em>tác động phụ (side effects)</em> lên module khác chưa? Yêu cầu thay đổi đã được phê duyệt, cập nhật tài liệu và kiểm thử hồi quy chưa?</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <div class="page-nav-footer">
+            <button class="btn-action" onclick="navigateTo('chuong-2')">← Chương 2: ĐBCL với SDLC</button>
+            <button class="btn-action btn-primary" onclick="navigateTo('chuong-4')">Chương 4: Kiểm thử phần mềm →</button>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 4: CHƯƠNG 4 — KIỂM THỬ PHẦN MỀM (QUY TRÌNH, TEST PLAN & CẤP ĐỘ)
+             =================================================================== -->
+        <section class="page-view" id="chuong-4" data-title="Chương 4: Kiểm thử phần mềm">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-meta-tag">Chương 4 • Slide 192 – 270</span>
+              <h2>Kiểm thử Phần mềm: Quy trình, Test Plan, Vòng đời Lỗi &amp; 4 Cấp độ</h2>
+              <p>Quy trình kiểm thử 5 pha kèm Input/Output, cấu trúc chuẩn 7 mục của Bản Kế hoạch Kiểm thử (Test Plan), lưu đồ xử lý Bug, kỹ thuật viết Driver/Stub trong Unit &amp; Integration Test và nghệ thuật Debug.</p>
+            </div>
+          </div>
+
+          <!-- 4.1 & 4.2 Quy trình & Test Plan -->
+          <article class="section-card" data-cat="theory">
+            <h3>4.1 – 4.2 Quy trình Kiểm thử Tổng quát &amp; Cấu trúc 7 phần của Test Plan <span class="badge badge-theory">Hay ra thi</span></h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Giai đoạn (Pha)</th>
+                    <th>Đầu vào (Inputs)</th>
+                    <th>Hoạt động trọng tâm</th>
+                    <th>Đầu ra (Outputs / Deliverables)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Lập kế hoạch &amp; Kiểm soát</strong><br/>(Planning &amp; Control)</td>
+                    <td>Kế hoạch dự án, SRS, BRD, User Stories, Tiêu chí nghiệm thu.</td>
+                    <td>Xác định phạm vi, rủi ro, chiến lược, nguồn lực, lịch biểu, tiêu chí dừng (Exit Criteria); giám sát tiến độ &amp; điều chỉnh.</td>
+                    <td><strong>Bản Kế hoạch Kiểm thử (Test Plan)</strong> được PM &amp; Khách hàng phê duyệt.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Phân tích &amp; Thiết kế</strong><br/>(Analysis &amp; Design)</td>
+                    <td>Test Plan, SRS, FRD, Thiết kế kiến trúc &amp; chi tiết, UI Mockup.</td>
+                    <td>Đánh giá khả năng test, xác định điều kiện test theo ưu tiên rủi ro, thiết kế Test Case, chuẩn bị Test Data &amp; ma trận truy vết RTM.</td>
+                    <td>Test Designs, <strong>Test Cases</strong>, Test Procedures, Test Data, thiết kế môi trường test.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Chuẩn bị &amp; Thực thi</strong><br/>(Implementation &amp; Execution)</td>
+                    <td>Test Cases, Test Data, Test Procedures, Bản build phần mềm.</td>
+                    <td>Dựng môi trường &amp; Test Harness (Driver/Stub), viết Automation Script, chạy test, đối chiếu Actual vs Expected, log Bug &amp; Re-test/Regression.</td>
+                    <td>Test Results (Pass/Fail), Test Scripts, <strong>Danh sách lỗi (Defect Reports)</strong>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Báo cáo &amp; Đánh giá</strong><br/>(Report &amp; Evaluation)</td>
+                    <td>Kết quả chạy test, Thống kê trạng thái lỗi, Tiêu chí dừng.</td>
+                    <td>Đối chiếu kết quả thực tế với Exit Criteria, quyết định cần test thêm hay đủ điều kiện dừng.</td>
+                    <td><strong>Báo cáo tổng kết kiểm thử (Test Summary Report)</strong>, Đánh giá Exit Criteria.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>5. Kết thúc kiểm thử</strong><br/>(Test Closure)</td>
+                    <td>Test Plan, Test Reports, Hồ sơ sự cố/thay đổi.</td>
+                    <td>Kiểm tra bàn giao, đóng/ghi nhận bug mở, lập biên bản nghiệm thu, lưu trữ testware cho bảo trì, đúc kết bài học kinh nghiệm.</td>
+                    <td>Biên bản chấp nhận PM, Kho lưu trữ Testware, Báo cáo bài học cải tiến.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout emerald">
+              <div class="callout-title">📑 Cấu trúc chuẩn 7 Thành phần của một Bản Kế hoạch Kiểm thử (Test Plan — Slide 214–220)</div>
+              <p>Nếu đề thi hỏi <em>"Test Plan là gì? Cần gì để viết Test Plan? Nêu cấu trúc của một Test Plan"</em> (Đề số 4 Câu 2b), hãy trình bày đủ 7 mục chuẩn sau:</p>
+              <ol>
+                <li><strong>Giới thiệu chung (Introduction):</strong> Mục đích tài liệu, thuật ngữ/từ viết tắt, tài liệu tham khảo, mô tả dự án, <em>Phạm vi kiểm thử</em> (giai đoạn, loại kiểm thử, giả định), <em>Danh mục rủi ro</em> và <em>Nhu cầu đào tạo</em>.</li>
+                <li><strong>Tiêu chí chấp nhận / Tiêu chí dừng (Acceptance / Exit Criteria):</strong> Tỷ lệ bao phủ kiểm thử, tỷ lệ Pass tối thiểu (VD: 100% TC Critical Pass), số lỗi nghiêm trọng còn mở = 0.</li>
+                <li><strong>Các yêu cầu cần kiểm thử (Requirements for Test):</strong> Liệt kê rõ danh mục <em>In-scope</em> (Chức năng &amp; Phi chức năng cần test) và <em>Out-of-scope</em> (Các đặc tính không test trong đợt này).</li>
+                <li><strong>Chiến lược kiểm thử (Test Strategy):</strong> Loại kiểm thử áp cho từng yêu cầu, các cấp độ kiểm thử (chiến lược Big Bang hay Gia tăng 4 mức), và danh sách công cụ hỗ trợ.</li>
+                <li><strong>Nguồn lực kiểm thử (Resources for Testing):</strong> Nhân lực (ai giữ vai trò gì) &amp; Hệ thống (phần cứng, phần mềm, môi trường staging/DB).</li>
+                <li><strong>Các cột mốc kiểm thử (Test Milestones):</strong> Lịch trình thời gian gắn với sự kiện và sản phẩm đạt được.</li>
+                <li><strong>Sản phẩm bàn giao của kiểm thử (Deliverables):</strong> Test Plan, Test Cases/Scripts, Defect Logs, Test Summary Reports.</li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- 4.4 Vòng đời xử lý lỗi -->
+          <article class="section-card" data-cat="practice">
+            <h3>4.3 – 4.5 Thực thi Kiểm thử &amp; Quy trình Xử lý Vòng đời Lỗi (Defect Lifecycle — Slide 230) <span class="badge badge-practice">Thực hành</span></h3>
+            <div class="diagram-box">
+              <p style="font-weight:700;margin-bottom:0.55rem;color:var(--brand-primary);">Lưu đồ Quy trình Xử lý Lỗi chuẩn trong Dự án (Tái hiện từ Slide 230)</p>
+              <svg viewBox="0 0 860 225" width="820" height="215" role="img" aria-label="Quy trình xử lý lỗi">
+                <defs>
+                  <marker id="arrBug" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+                  </marker>
+                </defs>
+                <rect x="15" y="20" width="135" height="42" rx="8" fill="#1e293b"/><text x="82" y="45" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">1. Lỗi mới (Hàng đợi)</text>
+                <rect x="185" y="20" width="170" height="42" rx="8" fill="#1d4ed8"/><text x="270" y="38" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">2. Rà soát bởi</text><text x="270" y="53" fill="#dbeafe" font-size="10.5" text-anchor="middle">Test Lead / Dev Lead / PM</text>
+                <rect x="390" y="20" width="145" height="42" rx="8" fill="#0284c7"/><text x="462" y="39" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">3. Đủ thông tin &amp;</text><text x="462" y="53" fill="#e0f2fe" font-size="10.5" text-anchor="middle">Thực sự là lỗi?</text>
+                <rect x="570" y="20" width="135" height="42" rx="8" fill="#d97706"/><text x="637" y="39" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">4. Phân công Dev</text><text x="637" y="53" fill="#fef3c7" font-size="10.5" text-anchor="middle">&amp; Dev sửa lỗi</text>
+                <rect x="735" y="20" width="115" height="42" rx="8" fill="#7c3aed"/><text x="792" y="39" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">5. Trả Tester</text><text x="792" y="53" fill="#ede9fe" font-size="10.5" text-anchor="middle">Kiểm thử lại</text>
+
+                <!-- Second row branches -->
+                <rect x="185" y="135" width="170" height="44" rx="8" fill="#e11d48"/><text x="270" y="154" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Thiếu TT: Trả Tester</text><text x="270" y="169" fill="#ffe4e6" font-size="10.5" text-anchor="middle">bổ sung bước tái hiện</text>
+                <rect x="390" y="135" width="145" height="44" rx="8" fill="#64748b"/><text x="462" y="154" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Không phải lỗi /</text><text x="462" y="169" fill="#f1f5f9" font-size="10.5" text-anchor="middle">Hoãn (Treo / Deferred)</text>
+                <rect x="735" y="135" width="115" height="44" rx="8" fill="#059669"/><text x="792" y="154" fill="#fff" font-size="11.5" font-weight="800" text-anchor="middle">6. ĐÓNG LỖI</text><text x="792" y="169" fill="#d1fae5" font-size="10.5" text-anchor="middle">(Closed)</text>
+
+                <!-- Arrows -->
+                <line x1="150" y1="41" x2="180" y2="41" stroke="#334155" stroke-width="1.8" marker-end="url(#arrBug)"/>
+                <line x1="355" y1="41" x2="385" y2="41" stroke="#334155" stroke-width="1.8" marker-end="url(#arrBug)"/>
+                <line x1="535" y1="41" x2="565" y2="41" stroke="#334155" stroke-width="1.8" marker-end="url(#arrBug)"/>
+                <line x1="705" y1="41" x2="730" y2="41" stroke="#334155" stroke-width="1.8" marker-end="url(#arrBug)"/>
+                <line x1="270" y1="62" x2="270" y2="130" stroke="#e11d48" stroke-width="1.6" marker-end="url(#arrBug)"/>
+                <line x1="462" y1="62" x2="462" y2="130" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrBug)"/>
+                <line x1="792" y1="62" x2="792" y2="130" stroke="#059669" stroke-width="1.8" marker-end="url(#arrBug)"/>
+                <text x="802" y="102" fill="#059669" font-size="10.5" font-weight="700">Pass</text>
+                <!-- Reopen loop -->
+                <path d="M 735 55 Q 685 98 637 66" fill="none" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrBug)"/>
+                <text x="688" y="96" fill="#e11d48" font-size="10.5" font-weight="700" text-anchor="middle">Chưa hết lỗi (Reopen)</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- 4.6 4 Cấp độ kiểm thử, Driver/Stub & Debug -->
+          <article class="section-card" data-cat="practice">
+            <h3>4.6 Bốn Cấp độ Kiểm thử, Kỹ thuật Driver/Stub &amp; Nghệ thuật Gỡ lỗi (Slide 235–270) <span class="badge badge-exam">Trọng tâm thi</span></h3>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cấp độ</th>
+                    <th>Người thực hiện</th>
+                    <th>Kỹ thuật chủ đạo</th>
+                    <th>Mục tiêu &amp; Nội dung trọng tâm</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Kiểm thử Đơn vị</strong><br/>(Unit / Module Test)</td>
+                    <td>Lập trình viên (Developer)</td>
+                    <td>Chủ yếu <strong>Hộp trắng</strong> (kết hợp biên Hộp đen)</td>
+                    <td>Kiểm tra đơn vị thiết kế nhỏ nhất qua <strong>7 nội dung</strong>: (a) Giao diện tham số/đối số (số lượng, kiểu, đơn vị, thứ tự), (b) Vào/ra file &amp; buffer, (c) Cấu trúc dữ liệu cục bộ, (d) Phép toán xử lý, (e) Điều kiện logic, (f) Sai tiềm ẩn/ngoại lệ, (g) Giá trị biên &amp; vòng lặp. Cần viết <strong>Driver</strong> &amp; <strong>Stub</strong> (chiếm tới 70% phí tổn nếu làm thủ công).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Kiểm thử Tích hợp</strong><br/>(Integration Test)</td>
+                    <td>Tester hoặc Nhóm Dev</td>
+                    <td>Hộp đen kết hợp Hộp trắng giao tiếp</td>
+                    <td>Phát hiện lỗi <strong>khi các module kết nối/trao đổi dữ liệu với nhau</strong> (sai định dạng API payload, sai thứ tự tham số, lỗi hợp đồng dữ liệu giữa các microservice dù từng module đã pass Unit Test!). Chiến lược: <em>Top-down</em> (dùng Stub), <em>Bottom-up</em> (dùng Driver + Cluster, đỡ tốn Stub), <em>Sandwich</em>, hoặc <em>Big Bang</em>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Kiểm thử Hệ thống</strong><br/>(System Test)</td>
+                    <td>Đội Kiểm thử độc lập (Tester)</td>
+                    <td><strong>Hộp đen</strong></td>
+                    <td>Đánh giá toàn hệ thống sau tích hợp trên cả chức năng và phi chức năng: hiệu năng, độ tin cậy, bảo mật, giao tiếp phần cứng/dịch vụ ngoài, phát hiện <em>deadlock</em> hoặc rò rỉ bộ nhớ (memory leak).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Kiểm thử Chấp nhận</strong><br/>(Acceptance Test - UAT)</td>
+                    <td>Khách hàng / Người dùng cuối</td>
+                    <td><strong>Hộp đen</strong> thực tế</td>
+                    <td>Thẩm định (Validation) hệ thống sẵn sàng đưa vào vận hành. Chia 2 hình thức: <strong>Alpha Testing</strong> (tại môi trường nhà phát triển, dữ liệu giả lập, dev quan sát ghi lỗi) và <strong>Beta Testing</strong> (tại môi trường thực của khách hàng với dữ liệu thực).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>🧩 Phân biệt &amp; Viết mã Driver vs Stub (Slide 252–257)</h4>
+                <ul>
+                  <li><strong>Test Driver (Bộ lái — gọi từ trên xuống):</strong> Đóng vai trò chương trình chính (<code>main</code>) truyền dữ liệu test vào module đang kiểm thử và in/so sánh kết quả trả về.</li>
+                  <li><strong>Test Stub (Cuống — giả lập cấp dưới):</strong> Hàm giả lập (dummy program) thay thế module con chưa viết xong mà module đang test gọi tới, trả về giá trị cố định để test thông suốt (dùng trong tích hợp Top-down).</li>
+                </ul>
+<pre><code>// Ví dụ Stub giả lập dịch vụ tỷ giá / tính phí chưa viết xong:
+float get_discount_stub(int studentId) {
+    return 500000.0f; // Giá trị giả lập cứng để test hàm tính học phí
+}
+// Ví dụ Driver gọi hàm cần kiểm thử (Unit Under Test):
+int main_driver() {
+    float phải_thu = tinh_hoc_phi(2000000.0f, get_discount_stub(101));
+    assert(phải_thu == 1500000.0f); // Đối chiếu Expected Output
+}</code></pre>
+              </div>
+              <div class="mini-card">
+                <h4>🐞 Nghệ thuật Gỡ lỗi (Debugging — Slide 268–270)</h4>
+                <p>Kiểm thử là <em>phát hiện sự tồn tại của lỗi</em>; Gỡ lỗi (Debug) là <em>tìm nguyên nhân gốc và sửa mã nguồn</em>. Hai phương pháp kinh điển:</p>
+                <ol>
+                  <li><strong>Loại trừ nguyên nhân (Cause Elimination / Phân chia nhị phân):</strong> Liệt kê danh sách các giả thuyết nguyên nhân có thể gây lỗi → dùng dữ liệu test tinh chỉnh để kiểm chứng loại bỏ từng nửa cho đến khi cô lập được thủ phạm duy nhất.</li>
+                  <li><strong>Theo vết ngược (Backtracking):</strong> Đặt điểm bắt đầu ngay tại dòng lệnh xuất hiện triệu chứng lỗi rồi <em>lần ngược từng dòng mã nguồn lên phía trước</em> để tìm nơi biến bị gán sai (rất hiệu quả cho module nhỏ).</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+
+          <div class="page-nav-footer">
+            <button class="btn-action" onclick="navigateTo('chuong-3')">← Chương 3: Hoạt động Rà soát</button>
+            <button class="btn-action btn-primary" onclick="navigateTo('chuong-5')">Chương 5: Kiểm thử Hộp đen →</button>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 5: CHƯƠNG 5 — KỸ THUẬT KIỂM THỬ HỘP ĐEN (BLACK-BOX TESTING)
+             =================================================================== -->
+        <section class="page-view" id="chuong-5" data-title="Chương 5: Kỹ thuật kiểm thử hộp đen">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-meta-tag">Chương 5 • Slide 271 – 320</span>
+              <h2>Kỹ thuật Kiểm thử Hộp đen (Black-Box Testing)</h2>
+              <p>Nắm vững lý thuyết, công thức tính số lượng Test Case và quy trình suy luận từng bước cho 5 kỹ thuật: Phân lớp tương đương (EP), Giá trị biên (BVA), Bảng quyết định, Chuyển dịch trạng thái và Kiểm thử theo cặp (Pairwise).</p>
+            </div>
+          </div>
+
+          <!-- 5.1 & 5.2 Phân lớp tương đương -->
+          <article class="section-card" data-cat="method">
+            <h3>5.1 – 5.2 Kỹ thuật Phân lớp Tương đương (Equivalence Partitioning - EP) <span class="badge badge-method">Kỹ thuật cốt lõi #1</span></h3>
+            <p><strong>Bản chất:</strong> Coi phần mềm là hộp đen không cần biết mã nguồn; chia toàn bộ miền dữ liệu đầu vào (hoặc đầu ra) thành các <strong>lớp tương đương</strong> sao cho mọi giá trị trong cùng một lớp đều được chương trình xử lý giống hệt nhau (nếu 1 giá trị đại diện bắt được lỗi thì các giá trị khác trong lớp cũng vậy, giúp <em>không phải kiểm thử vét cạn mọi giá trị trong miền</em>!).</p>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Dạng điều kiện đặc tả (Slide 285–286)</th>
+                    <th>Số lớp Hợp lệ (Valid EC)</th>
+                    <th>Số lớp Không hợp lệ (Invalid EC)</th>
+                    <th>Ví dụ áp dụng thực tế</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Một vùng giá trị liên tục</strong><br/><code>a ≤ x ≤ b</code></td>
+                    <td><strong>1 lớp hợp lệ:</strong> <code>a ≤ x ≤ b</code> (hoặc chia nhỏ hơn nếu trong vùng có nhiều mức xử lý khác nhau!)</td>
+                    <td><strong>2 lớp không hợp lệ:</strong> <code>x &lt; a</code> (dưới biên) và <code>x &gt; b</code> (trên biên), cộng lớp sai kiểu dữ liệu/bỏ trống.</td>
+                    <td>Điểm kiểm tra S-School <code>0 ≤ đ ≤ 10</code>:<br/>• Valid: <code>[0..10]</code><br/>• Invalid: <code>đ &lt; 0</code>, <code>đ &gt; 10</code>, chữ/trống.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Một số lượng phần tử</strong><br/>Từ <code>m</code> đến <code>k</code> mục</td>
+                    <td><strong>1 lớp hợp lệ:</strong> Số lượng thuộc <code>[m..k]</code></td>
+                    <td><strong>2 lớp không hợp lệ:</strong> Ít hơn <code>m</code> (VD: 0 mục) và Nhiều hơn <code>k</code> mục.</td>
+                    <td>Đăng ký 1 đến 6 người → Valid: <code>1..6</code>; Invalid: <code>0 người</code>, <code>&gt; 6 người</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Một tập hợp giá trị rời rạc</strong><br/><code>{v1, v2, ..., vk}</code></td>
+                    <td><strong><code>k</code> lớp hợp lệ:</strong> Mỗi giá trị trong tập là 1 lớp riêng biệt.</td>
+                    <td><strong>1 lớp không hợp lệ:</strong> Giá trị bất kỳ không thuộc tập cho phép.</td>
+                    <td>Định dạng âm thanh MeetingMind: 5 lớp Valid (<code>MP3, WAV, M4A, WEBM, MP4</code>); 1 lớp Invalid (<code>.EXE / .PDF</code>).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Một điều kiện đặc biệt</strong><br/>(Quy tắc định dạng/ràng buộc)</td>
+                    <td><strong>1 lớp hợp lệ:</strong> Thỏa mãn điều kiện.</td>
+                    <td><strong>1 lớp không hợp lệ:</strong> Vi phạm điều kiện.</td>
+                    <td>"Số tín chỉ phải là số nguyên": Valid = số nguyên; Invalid = số thập phân (<code>12.5</code>), chuỗi ký tự.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout emerald">
+              <div class="callout-title">💡 Ví dụ chuẩn Slide 287–289: Bài toán Mật khẩu 8–30 ký tự có 4 mức độ bảo mật</div>
+              <p>Nếu trong vùng hợp lệ <code>[8..30]</code> lại chia thành nhiều hành vi đầu ra khác nhau (8–12: <em>Yếu</em>; 13–18: <em>Trung bình</em>; 19–24: <em>Khá</em>; 25–30: <em>Tốt</em>), ta phải tách thành <strong>4 lớp tương đương hợp lệ</strong> + <strong>3 lớp không hợp lệ</strong> (<code>x = 0</code> để trống; <code>1 ≤ x ≤ 7</code> quá ngắn; <code>x &gt; 30</code> quá dài) = <strong>7 Test Case đại diện</strong>!</p>
+            </div>
+          </article>
+
+          <!-- 5.3 Phân tích giá trị biên -->
+          <article class="section-card" data-cat="method">
+            <h3>5.3 Kỹ thuật Phân tích Giá trị Biên (Boundary Value Analysis - BVA) <span class="badge badge-exam">Công thức bắt buộc thuộc</span></h3>
+            <p>Theo Beizer (Slide 290): <em>"Lỗi thường ẩn nấp ở các ngõ ngách và tập hợp dày đặc tại ranh giới biên"</em> (do lập trình viên rất hay nhầm <code>&lt;</code> với <code>&lt;=</code>, hoặc lệch chỉ số <code>±1</code>). BVA hiệu quả nhất khi <strong>các biến đầu vào độc lập nhau và có miền giá trị số hữu hạn</strong> <code>[Min, Max]</code>.</p>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Biến thể BVA (Slide 292–298)</th>
+                    <th>Tập giá trị lấy cho mỗi biến</th>
+                    <th>Nguyên tắc tổ hợp <code>n</code> biến</th>
+                    <th>Công thức tổng số Test Case</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Standard BVA</strong><br/>(Biên tiêu chuẩn — chỉ miền hợp lệ)</td>
+                    <td>5 giá trị: <code>{Min, Min+, Nom, Max-, Max}</code></td>
+                    <td>Giữ <code>n - 1</code> biến ở giá trị trung bình <code>Nom</code>, cho lần lượt từng biến chạy qua 4 biên <code>Min, Min+, Max-, Max</code> (cộng 1 TC toàn <code>Nom</code>).</td>
+                    <td><code>4n + 1</code><br/>(VD: 1 biến = 5 TC; 2 biến = 9 TC; 3 biến tam giác = 13 TC)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Robustness Testing</strong><br/>(Kiểm thử tính vững chắc — thêm biên lỗi)</td>
+                    <td>7 giá trị: thêm 2 biên không hợp lệ <code>{Min-, Max+}</code></td>
+                    <td>Giữ <code>n - 1</code> biến ở <code>Nom</code>, cho từng biến chạy qua 6 biên <code>Min-, Min, Min+, Max-, Max, Max+</code> (+ 1 TC toàn <code>Nom</code>).</td>
+                    <td><code>6n + 1</code><br/>(VD: 1 biến = 7 TC; 2 biến = 13 TC)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Worst-Case Testing</strong><br/>(Trường hợp xấu nhất)</td>
+                    <td>5 giá trị hợp lệ: <code>{Min, Min+, Nom, Max-, Max}</code></td>
+                    <td>Lấy tích Đề-các mọi tổ hợp biên giữa các biến (bỏ giả định lỗi đơn lẻ, bắt lỗi khi nhiều biến chạm biên cùng lúc).</td>
+                    <td><code>5^n</code><br/>(VD: 2 biến = 25 TC; 3 biến = 125 TC)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Robust Worst-Case</strong><br/>(Xấu nhất mở rộng)</td>
+                    <td>7 giá trị (cả hợp lệ &amp; không hợp lệ)</td>
+                    <td>Tích Đề-các toàn bộ 7 mốc biên của tất cả <code>n</code> biến.</td>
+                    <td><code>7^n</code><br/>(VD: 2 biến = 49 TC)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout amber">
+              <div class="callout-title">🧠 Mẹo kết hợp EP + BVA tối ưu số lượng Test Case (Trả lời câu 3d Đề thi số 1)</div>
+              <p>Khi kết hợp EP và BVA cho miền số nguyên <code>[12, 24]</code>: Các giá trị biên <code>12 (Min)</code>, <code>13 (Min+)</code>, <code>18 (Nom)</code>, <code>23 (Max-)</code>, <code>24 (Max)</code> đã đại diện luôn cho lớp hợp lệ, còn <code>11 (Min-)</code> và <code>25 (Max+)</code> đã đại diện luôn cho 2 lớp không hợp lệ <code>&lt; 12</code> và <code>&gt; 24</code>! Do đó ta <strong>không cần sinh thêm TC giá trị ngẫu nhiên trùng lớp</strong> cho miền số đó nữa, mà chỉ cần bổ sung thêm các TC cho <strong>lớp sai kiểu dữ liệu</strong> (số thực <code>12.5</code>, chữ <code>"abc"</code>, bỏ trống <code>""</code> — lưu ý hệ thống kiểm tra kiểu dữ liệu trước khi kiểm tra giới hạn biên!).</p>
+            </div>
+          </article>
+
+          <!-- 5.4, 5.5, 5.6 Bảng quyết định, Chuyển dịch trạng thái & Pairwise -->
+          <article class="section-card" data-cat="method">
+            <h3>5.4 – 5.6 Bảng quyết định, Chuyển dịch trạng thái &amp; Kiểm thử theo cặp (Pairwise) <span class="badge badge-method">Kỹ thuật cốt lõi #3, #4, #5</span></h3>
+
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>📊 5.4 Kỹ thuật Bảng quyết định (Decision Table — Slide 303–311)</h4>
+                <p><strong>Khi nào dùng:</strong> Nghiệp vụ phụ thuộc vào <strong>sự kết hợp logic của nhiều điều kiện (Causes)</strong> để quyết định hành động đầu ra (Effects) — ví dụ: Xét học bổng, Giảm giá đơn hàng VIP, Tính học phí miễn giảm S-School, Phân quyền duyệt biên bản MeetingMind.</p>
+                <p><strong>Quy trình 6 bước chuẩn:</strong></p>
+                <ol>
+                  <li>Liệt kê toàn bộ các Điều kiện đầu vào (Causes: <code>C1, C2, ..., Ck</code>).</li>
+                  <li>Tính tổng số tổ hợp tối đa (nếu nhị phân Y/N thì có <code>2^k</code> cột luật).</li>
+                  <li>Điền ma trận tổ hợp chuẩn (dòng 1 chia nửa Y nửa N, dòng cuối xen kẽ Y, N).</li>
+                  <li><strong>Rút gọn bảng:</strong> Loại bỏ tổ hợp vô lý về mặt logic hoặc gộp các cột có cùng hành động bằng ký hiệu <code>-</code> (không quan tâm).</li>
+                  <li>Kiểm tra độ phủ đầy đủ mọi trường hợp nghiệp vụ.</li>
+                  <li>Xác định Hành động (Effects) cho từng cột → <strong>Mỗi cột (Rule) sinh ra đúng 1 Test Case!</strong></li>
+                </ol>
+              </div>
+
+              <div class="mini-card">
+                <h4>🔄 5.5 Kỹ thuật Chuyển dịch trạng thái (State Transition — Slide 312–316)</h4>
+                <p><strong>Khi nào dùng:</strong> Đối tượng có <strong>vòng đời nhớ trạng thái trước đó</strong> và chỉ cho phép chuyển trạng thái theo đúng trình tự sự kiện hợp lệ (VD: Đặt vé máy bay 6 trạng thái; Biên bản MeetingMind <code>Bản nháp ↔ Chờ duyệt → Đã duyệt</code>; Kanban 4 cột; Học bạ S-School ký 4 cấp).</p>
+                <ul>
+                  <li><strong>4 yếu tố mô hình hóa:</strong> Trạng thái hiện tại (Current State) • Sự kiện/Điều kiện kích hoạt (Event/Guard) • Hành động sinh ra (Action/MSG) • Trạng thái đích (Next State).</li>
+                  <li><strong>Phủ cấp 1 (State Coverage):</strong> Bộ đường chạy đi qua <em>mọi trạng thái ít nhất 1 lần</em>.</li>
+                  <li><strong>Phủ cấp 2 (Transition/Event Coverage — Mạnh hơn):</strong> Bộ đường chạy kích hoạt <em>mọi sự kiện/cung chuyển hợp lệ ít nhất 1 lần</em>.</li>
+                  <li><strong>Thực hành dự án:</strong> Luôn thiết kế thêm các <em>chuyển trạng thái bất hợp lệ (Invalid Transitions)</em> — ví dụ Hiệu trưởng bấm ký khi GVCN chưa ký (ký vượt cấp), hoặc sửa biên bản khi đang ở trạng thái <code>Chờ duyệt</code>!</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mini-card" style="margin-top:1rem;">
+              <h4>🔗 5.6 Kỹ thuật Kiểm thử theo cặp (Pairwise / All-Pairs Testing — Slide 317–320)</h4>
+              <p><strong>Lý do sử dụng:</strong> Thực nghiệm chứng minh phần lớn lỗi tương tác cấu hình phát sinh từ sự kết hợp của <strong>tối đa 2 tham số đầu vào</strong>. Khi có nhiều tham số, kiểm thử vét cạn bị <em>bùng nổ tổ hợp</em> (VD Slide 319: Hộp thoại View của PowerPoint có 7 thuộc tính sinh ra <code>2 × 4 × 3 × 2 × 2 × 2 × 2 = 384</code> tổ hợp). Kỹ thuật Pairwise xây dựng bộ Test Case nhỏ gọn hơn rất nhiều (chỉ ~12 TC) nhưng vẫn đảm bảo <strong>mọi cặp giá trị có thể có giữa bất kỳ 2 tham số nào cũng xuất hiện cùng nhau ít nhất 1 lần</strong>!</p>
+            </div>
+          </article>
+
+          <div class="page-nav-footer">
+            <button class="btn-action" onclick="navigateTo('chuong-4')">← Chương 4: Kiểm thử phần mềm</button>
+            <button class="btn-action btn-primary" onclick="navigateTo('chuong-6')">Chương 6: Kiểm thử Hộp trắng →</button>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 6: CHƯƠNG 6 — KỸ THUẬT KIỂM THỬ HỘP TRẮNG (WHITE-BOX TESTING)
+             =================================================================== -->
+        <section class="page-view" id="chuong-6" data-title="Chương 6: Kỹ thuật kiểm thử hộp trắng">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-meta-tag">Chương 6 • Slide 321 – 367</span>
+              <h2>Kỹ thuật Kiểm thử Hộp trắng (White-Box Testing)</h2>
+              <p>5 cấp độ bao phủ mã nguồn, phương pháp vẽ Đồ thị dòng (CFG), tính Độ phức tạp chu trình Cyclomatic V(G), tìm đường tuyến tính độc lập cơ bản, Kiểm thử vòng lặp và Kiểm thử luồng dữ liệu (d–r–u).</p>
+            </div>
+          </div>
+
+          <!-- 6.1 & 6.2.2 Lý do & 5 cấp độ phủ -->
+          <article class="section-card" data-cat="theory">
+            <h3>6.1 – 6.2.2 Vì sao phải Kiểm thử Hộp trắng &amp; 5 Cấp độ Phủ (Coverage) <span class="badge badge-exam">Câu hỏi tủ Đề thi số 1, 2, 3, 4</span></h3>
+            <div class="callout rose">
+              <div class="callout-title">❓ Câu hỏi đề thi (Đề số 3 Câu 2c): "Nếu chương trình đã thành công ở tất cả bộ kiểm thử hộp đen, ta có cần kiểm thử hộp trắng nữa không? Tại sao?"</div>
+              <p><strong>Trả lời chuẩn: BẮT BUỘC VẪN CẦN kiểm thử hộp trắng</strong> (đặc biệt với các module tính toán trọng yếu), vì:</p>
+              <ol>
+                <li>Kiểm thử hộp đen chỉ dựa trên đặc tả bên ngoài nên <strong>không biết các nhánh logic ngầm, biến cục bộ hay cấu trúc cài đặt bên trong</strong> (ví dụ phép chia <code>a / b</code> chạy đúng với các ca hộp đen thông thường <code>b ≠ 0</code> nhưng sập khi nhánh nội bộ biến trung gian <code>x = 0</code> gây lỗi chia 0!).</li>
+                <li>Các lỗi logic và giả thiết sai của lập trình viên thường nằm trên <strong>những đường thi hành hiếm gặp</strong> mà bộ dữ liệu hộp đen chưa kích hoạt tới.</li>
+                <li>Hộp đen không thể phát hiện <strong>đoạn mã thừa (dead code)</strong>, lỗ hổng bảo mật cài cắm ngầm, hay vòng lặp/biến khởi tạo sai nhưng vô tình trùng kết quả ở vài ca thử.</li>
+              </ol>
+            </div>
+
+            <h4>Bảng phân cấp 5 Mức độ Phủ Kiểm thử Luồng điều khiển (Slide 331–334)</h4>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cấp độ phủ</th>
+                    <th>Tên kỹ thuật chuẩn</th>
+                    <th>Định nghĩa &amp; Điều kiện đạt 100%</th>
+                    <th>Nhận xét &amp; Quan hệ bao hàm</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Phủ cấp 0</strong></td>
+                    <td>Kiểm thử tùy hứng</td>
+                    <td>Test những gì tiện test, còn lại để người dùng tự gặp lỗi báo sau.</td>
+                    <td>Thiếu trách nhiệm, không dùng trong SQA chuyên nghiệp.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Phủ cấp 1</strong></td>
+                    <td><strong>Phủ câu lệnh</strong><br/>(Statement Coverage)</td>
+                    <td>Mỗi câu lệnh trong mã nguồn được thực thi <strong>ít nhất 1 lần</strong>.</td>
+                    <td>Mức yếu: Với lệnh <code>if (C) { x = 1; }</code> không có <code>else</code>, chỉ cần 1 TC <code>C = True</code> là phủ 100% câu lệnh nhưng <strong>bỏ sót hoàn toàn nhánh <code>C = False</code></strong>!</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Phủ cấp 2</strong></td>
+                    <td><strong>Phủ nhánh / Quyết định</strong><br/>(Branch / Decision Coverage)</td>
+                    <td>Mỗi điểm quyết định (<code>if, while, for, case</code>) đều phải được thực thi <strong>cả nhánh TRUE lẫn nhánh FALSE ít nhất 1 lần</strong>.</td>
+                    <td><strong>Phủ nhánh 100% CHẮC CHẮN suy ra Phủ câu lệnh 100%</strong> (nhưng Phủ câu lệnh 100% chưa chắc đạt Phủ nhánh!).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Phủ cấp 3</strong></td>
+                    <td><strong>Phủ điều kiện con</strong><br/>(Subcondition Coverage)</td>
+                    <td>Mỗi biểu thức điều kiện đơn bên trong quyết định phức (VD: <code>A || B</code>) đều nhận cả giá trị <code>TRUE</code> và <code>FALSE</code> ít nhất 1 lần.</td>
+                    <td>Chú ý: Phủ điều kiện con <strong>chưa chắc đảm bảo phủ các nhánh</strong> của biểu thức tổng!</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Phủ cấp 4</strong></td>
+                    <td><strong>Phủ nhánh &amp; điều kiện con</strong><br/>(Branch &amp; Subcondition)</td>
+                    <td>Mỗi điều kiện con đều nhận đủ <code>T/F</code> <strong>VÀ</strong> bản thân điểm quyết định tổng cũng rẽ đủ cả 2 nhánh <code>T/F</code>.</td>
+                    <td>Độ tin cậy rất cao cho các biểu thức điều kiện phức hợp (<code>&amp;&amp;, ||</code>).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p><strong>Minh họa trực tiếp từ Slide 331–332:</strong> Hàm <code>foo(a,b,c,d)</code> có <code>if (a==0) return 0; int x=0; if ((a==b) || ((c==d) &amp;&amp; bug(a))) x=1; e = 1/x;</code>. Nếu chỉ dùng 2 TC <code>foo(0,0,0,0)</code> và <code>foo(1,1,1,1)</code> → đạt <strong>100% Phủ câu lệnh (Cấp 1)</strong> nhưng chỉ đạt <strong>3/4 = 75% Phủ nhánh</strong> và <strong>lọt lỗi chia cho 0 (<code>e = 1/0</code>)</strong>! Chỉ khi nâng lên <strong>100% Phủ nhánh (Cấp 2)</strong> bằng cách thêm TC <code>foo(1,2,1,2)</code> (hoặc <code>foo(1,2,1,3)</code> làm <code>if</code> thứ hai sai → <code>x = 0</code>) mới lập tức bắt gọn lỗi chia 0 ở dòng <code>e = 1/x</code>!</p>
+          </article>
+
+          <!-- 6.2.3 Kiểm thử đường thi hành cơ sở -->
+          <article class="section-card" data-cat="method">
+            <h3>6.2.3 Phương pháp 5 Bước Giải Bài tập Đường thi hành cơ sở (Basis Path Testing) <span class="badge badge-exam">100% xuất hiện ở Câu 4 Đề thi</span></h3>
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>📐 Quy trình 5 bước chuẩn phòng thi</h4>
+                <ol>
+                  <li><strong>Bước 1 – Đánh số nút &amp; Vẽ Đồ thị dòng (CFG):</strong> Các lệnh tuần tự liên tiếp có thể gộp hoặc đánh nút tuần tự; mỗi điều kiện rẽ nhánh <code>IF / WHILE / FOR</code> là <strong>1 nút quyết định (nút vị từ)</strong> có 2 cung xuất <code>True (T)</code> và <code>False (F)</code>; thêm nút kết thúc hội tụ <code>ENDIF / END</code>. (Lưu ý: biểu thức ghép <code>A &amp;&amp; B</code> cần tách thành 2 nút quyết định nhị phân khi tính <code>P</code>).</li>
+                  <li><strong>Bước 2 – Tính Độ phức tạp chu trình Cyclomatic <code>V(G)</code>:</strong> Kiểm tra chéo bằng cả 3 công thức:
+                    <ul>
+                      <li><code>V(G) = E - N + 2</code> (<code>E</code>: tổng số cung mũi tên; <code>N</code>: tổng số nút).</li>
+                      <li><code>V(G) = P + 1</code> (<code>P</code>: số nút quyết định nhị phân có 2 nhánh ra T/F).</li>
+                      <li><code>V(G) = Số miền phẳng</code> được chia bởi đồ thị (tính cả miền bao ngoài cùng).</li>
+                    </ul>
+                    <em>(Nếu <code>V(G) &gt; 10</code>: module quá phức tạp, cần tách nhỏ để giảm rủi ro lỗi).</em>
+                  </li>
+                  <li><strong>Bước 3 – Liệt kê đúng <code>C = V(G)</code> đường tuyến tính độc lập cơ bản:</strong>
+                    <ul>
+                      <li>Chọn Đường 1 là đường cơ sở (thường đi theo các nhánh chính).</li>
+                      <li>Đường 2: Đổi cung xuất (T↔F) của nút quyết định thứ nhất trên Đường 1, giữ nguyên tối đa phần còn lại.</li>
+                      <li>Đường 3, 4...: Lần lượt đổi cung xuất của nút quyết định tiếp theo sao cho <strong>mỗi đường mới chứa ít nhất 1 cung (cạnh) chưa từng đi qua ở các đường trước đó</strong>!</li>
+                    </ul>
+                  </li>
+                  <li><strong>Bước 4 – Thiết kế Test Case cho từng đường:</strong> Giải bất phương trình điều kiện trên từng đường để chọn Input cụ thể và tính Expected Output.</li>
+                  <li><strong>Bước 5 – Kết luận so sánh Phủ câu lệnh vs Phủ nhánh:</strong> Chỉ rõ bộ tối thiểu bao nhiêu TC đạt 100% câu lệnh và bao nhiêu TC đạt 100% nhánh.</li>
+                </ol>
+              </div>
+
+              <div class="mini-card">
+                <h4>🔍 Bẫy cực hay hỏi ở Câu 4e: Khi nào số TC Phủ câu lệnh &lt; Phủ nhánh, và khi nào bằng nhau?</h4>
+                <ul>
+                  <li><strong>Trường hợp 1 — Lệnh <code>IF ... THEN ... ELSE ... ENDIF</code> ĐẦY ĐỦ cả 2 nhánh đều có câu lệnh riêng</strong> (như Đề số 1, 2, 3, 4): Mỗi nhánh <code>True</code> và <code>False</code> đều chứa ít nhất 1 câu lệnh xử lý/in riêng biệt → Muốn thực thi hết tất cả câu lệnh thì <em>bắt buộc phải đi qua hết tất cả các nhánh</em>! Khi đó số TC tối thiểu cho Phủ câu lệnh và Phủ nhánh có thể bằng nhau (hoặc ở cấu trúc 2 <code>IF</code> nối tiếp như Đề số 1: <code>IF x&lt;0</code> rồi nối tiếp <code>IF y&gt;10</code>, dù <code>V(G) = 3</code> đường cơ sở, nhưng chỉ cần <strong>2 Test Case</strong> như <code>x = -15</code> [đi nhánh T của IF1, T của IF2] và <code>x = 5</code> [đi nhánh F của IF1, F của IF2] đã đạt đồng thời <strong>100% Phủ câu lệnh VÀ 100% Phủ nhánh</strong>!).</li>
+                  <li><strong>Trường hợp 2 — Lệnh <code>IF ... THEN ... ENDIF</code> KHUYẾT <code>ELSE</code>:</strong> Nhánh <code>False</code> là cung rỗng đi thẳng xuống <code>ENDIF</code> không chứa câu lệnh nào → Phủ câu lệnh chỉ cần đi nhánh <code>True</code> (1 TC), trong khi Phủ nhánh bắt buộc phải có thêm 1 TC đi nhánh <code>False</code> (2 TC)!</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6.2.4 & 6.2.5 Kiểm thử vòng lặp & Luồng dữ liệu -->
+          <article class="section-card" data-cat="practice">
+            <h3>6.2.4 – 6.2.5 Kiểm thử Vòng lặp (Loop Testing) &amp; Kiểm thử Luồng dữ liệu (Data Flow) <span class="badge badge-practice">Thực hành hộp trắng</span></h3>
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>🔁 Kiểm thử Vòng lặp (Slide 354–360)</h4>
+                <ul>
+                  <li><strong>Vòng lặp đơn (tối đa <code>n</code> lần lặp) — Bộ 7 trường hợp chuẩn:</strong>
+                    <ol>
+                      <li>Bỏ qua vòng lặp hoàn toàn (chạy <code>0</code> lần — kiểm tra ngoài biên).</li>
+                      <li>Chạy đúng <code>1</code> lần.</li>
+                      <li>Chạy đúng <code>2</code> lần.</li>
+                      <li>Chạy <code>k</code> lần điển hình (<code>2 &lt; k &lt; n-1</code>).</li>
+                      <li>Chạy <code>n - 1</code> lần (sát biên trên).</li>
+                      <li>Chạy đúng <code>n</code> lần (tối đa).</li>
+                      <li>Thử giá trị làm vượt biên <code>n + 1</code> lần.</li>
+                    </ol>
+                  </li>
+                  <li><strong>Vòng lặp lồng nhau (Nested Loops):</strong> Không nhân tích Đề-các! Giữ tất cả vòng ngoài ở giá trị <code>min</code>, kiểm thử vòng trong cùng trước; sau đó dịch dần ra vòng ngoài trong khi giữ vòng trong ở giá trị điển hình.</li>
+                  <li><strong>Vòng lặp ghép nối (Concatenated):</strong> Độc lập nhau → test như vòng đơn; Phụ thuộc biến đếm của nhau → test như vòng lồng nhau.</li>
+                </ul>
+              </div>
+
+              <div class="mini-card">
+                <h4>🧬 Kiểm thử Luồng dữ liệu — Đời sống biến (Slide 361–367)</h4>
+                <p>Theo dõi chu kỳ sống của từng biến dọc theo <code>C</code> đường thi hành thông qua ký hiệu <code>~</code> (chưa tồn tại) và 3 thao tác: <strong><code>d</code> (define: gán/nhập giá trị)</strong>, <strong><code>r</code> (reference: đọc/dùng trong biểu thức/điều kiện)</strong>, <strong><code>u</code> (undefine: hủy/ra khỏi phạm vi)</strong>:</p>
+                <ul>
+                  <li>✅ <strong>Hợp lệ bình thường:</strong> <code>~d</code> (tạo &amp; gán), <code>dr</code> (gán rồi dùng), <code>rd</code> (dùng rồi gán mới), <code>rr</code> (dùng tiếp), <code>ru</code> (dùng xong hủy), <code>ud</code> (hủy rồi định nghĩa lại).</li>
+                  <li>⚠️ <strong>Bất thường nghi vấn (Cần rà soát bug):</strong>
+                    <ul>
+                      <li><code>dd</code>: Gán giá trị rồi chưa kịp dùng đã bị gán đè lần nữa (dư thừa hoặc thiếu lệnh xử lý ở giữa!).</li>
+                      <li><code>du</code>: Gán giá trị xong hủy luôn không hề dùng tới (biến thừa / quên xử lý).</li>
+                    </ul>
+                  </li>
+                  <li>❌ <strong>Lỗi lập trình nghiêm trọng:</strong>
+                    <ul>
+                      <li><code>~r</code>: Biến chưa khởi tạo giá trị đã đem ra tính toán/so sánh!</li>
+                      <li><code>ur</code>: Biến đã bị hủy/giải phóng rồi lại đem ra sử dụng!</li>
+                      <li><code>~u</code>, <code>uu</code>: Hủy biến chưa tồn tại hoặc hủy 2 lần liên tiếp.</li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <div class="page-nav-footer">
+            <button class="btn-action" onclick="navigateTo('chuong-5')">← Chương 5: Kiểm thử Hộp đen</button>
+            <button class="btn-action btn-primary" onclick="navigateTo('chuong-7')">Chương 7: Các công cụ SQA →</button>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 7: CHƯƠNG 7 — CÁC CÔNG CỤ HỖ TRỢ ĐẢM BẢO CHẤT LƯỢNG (SQA TOOLS)
+             =================================================================== -->
+        <section class="page-view" id="chuong-7" data-title="Chương 7: Các công cụ hỗ trợ SQA">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-meta-tag">Chương 7 • Slide 368 – 393</span>
+              <h2>Các Công cụ Hỗ trợ Đảm bảo Chất lượng Phần mềm (SQA Tools)</h2>
+              <p>Phân loại đầy đủ 7 nhóm công cụ QA từ Quản lý lỗi, Unit Test, Tự động hóa UI, API, Hiệu năng, Bảo mật đến Kim tự tháp kiểm thử áp dụng trực tiếp vào dự án.</p>
+            </div>
+          </div>
+
+          <article class="section-card" data-cat="theory">
+            <h3>7.1 – 7.7 Bảng Tổng hợp Toàn bộ Hệ sinh thái Công cụ SQA theo Nhóm (Slide 369–391) <span class="badge badge-theory">Hay ra thi</span></h3>
+            <p>Trong đề thi (như Đề số 2 Câu 2b), giảng viên thường yêu cầu: <em>"Nêu ít nhất 3 nhóm công cụ hỗ trợ SQA; với mỗi nhóm nêu công cụ tiêu biểu, lợi ích chính và 1 giới hạn/lưu ý khi sử dụng"</em>. Bảng dưới đây tổng hợp trọn vẹn để bạn trả lời mạch lạc:</p>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nhóm công cụ</th>
+                    <th>Công cụ tiêu biểu trong Slide</th>
+                    <th>Tính năng &amp; Lợi ích cốt lõi</th>
+                    <th>Giới hạn / Lưu ý khi áp dụng</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Quản lý QA, Tài liệu &amp; Theo dõi lỗi</strong><br/>(QA &amp; Defect Management)</td>
+                    <td><strong>Atlassian Jira</strong>, <strong>Redmine</strong> (nguồn mở, Gantt, Wiki, tích hợp Git/SVN), <strong>Bugzilla</strong>; MS Word/Excel/Project; TestRail/TestLink.</td>
+                    <td>Quản lý bản phát hành, lưu trữ Test Artifacts, thiết lập <strong>truy vết (traceability) &amp; độ phủ</strong>, theo dõi vòng đời Bug minh bạch, xuất biểu đồ báo cáo cho Agile.</td>
+                    <td>Công cụ chỉ hỗ trợ quản lý; nếu nhóm không cập nhật trạng thái bug/test case kỷ luật thì số liệu báo cáo sẽ sai lệch.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Kiểm thử Đơn vị &amp; Phân tích mã tĩnh</strong><br/>(Unit Test &amp; Static Analysis)</td>
+                    <td><strong>JUnit</strong> (framework Java mở), <strong>Parasoft Jtest</strong> (unit + static + regression), <strong>Sonar / SonarQube</strong> (đo chất lượng code liên tục) (+ Jest cho JS/TS).</td>
+                    <td>Tự động hóa chạy lặp lại hàng trăm bài test mức hàm/class ngay khi sửa code; phát hiện sớm code smells, lỗ hổng tĩnh và vi phạm chuẩn mã hóa.</td>
+                    <td>Đòi hỏi lập trình viên tốn công viết &amp; bảo trì test/mock; không thay thế được kiểm thử tích hợp hay giao diện người dùng.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Kiểm thử Chức năng Tự động (UI/Mobile)</strong></td>
+                    <td><strong>Selenium</strong> (<em>IDE</em> ghi/phát Firefox, <em>RC</em>, <em>WebDriver</em> điều khiển trực tiếp trình duyệt, <em>Grid</em> chạy song song đa máy/trình duyệt), <strong>HP UFT</strong> (có phí, web+desktop), <strong>Appium</strong> (di động miễn phí).</td>
+                    <td>Chạy kiểm thử hồi quy giao diện nhanh, chính xác trên nhiều trình duyệt/thiết bị song song, giảm thao tác lặp nhàm chán.</td>
+                    <td>Tốn chi phí viết script ban đầu; script dễ gãy (flaky) khi giao diện UI thay đổi cấu trúc DOM liên tục.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Kiểm thử API</strong></td>
+                    <td><strong>Postman</strong> (REST client đa nền tảng, sửa header, JSON/XML), <strong>Tricentis Tosca</strong> (model-based, hỗ trợ HTTPS/RabbitMQ/REST cho DevOps, có phí), <strong>Apigee</strong> (đo hiệu suất &amp; proxy API đám mây, Swagger).</td>
+                    <td>Kiểm thử trực tiếp tầng logic nghiệp vụ ở API Gateway/Backend cực nhanh ngay cả khi Frontend chưa làm xong; dễ tự động hóa trong CI/CD.</td>
+                    <td>Không kiểm tra được lỗi hiển thị giao diện, CSS, hay trải nghiệm thao tác chuột/bàn phím của người dùng cuối.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>5. Kiểm thử Hiệu năng</strong><br/>(Load / Volume / Stress)</td>
+                    <td><strong>Apache JMeter</strong> (Java mã nguồn mở, đa luồng, CLI headless, báo cáo HTML động), <strong>LoadRunner</strong> (hơn 50 giao thức, tương quan tự động), <strong>Pylot</strong> (HTTP load test).</td>
+                    <td>Mô phỏng hàng trăm/nghìn người dùng đồng thời để đo thời gian phản hồi, thông lượng (<em>Load test</em>), khối lượng dữ liệu lớn (<em>Volume</em>) và ngưỡng chịu đựng cực hạn (<em>Stress</em>).</td>
+                    <td>Đòi hỏi môi trường mạng/hạ tầng test tương đồng môi trường thật, nếu test trên máy yếu kết quả đo sẽ bị nhiễu không phản ánh đúng thực tế.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>6. Kiểm thử Bảo mật</strong><br/>(Security Testing)</td>
+                    <td><strong>OWASP ZAP</strong> (Intercepting Proxy, Automated/Passive/Brute-force Scanner, Spider, Fuzzer, Port Scanner, Dynamic SSL quét <em>OWASP Top 10: Injection, Broken Auth, XSS, Broken Access Control, CSRF...</em>), <strong>Wapiti</strong> (CLI black-box), <strong>W3af</strong> (Python &gt;200 lỗ hổng).</td>
+                    <td>Phát hiện chủ động lỗ hổng bảo mật web phổ biến trước khi tin tặc khai thác, xuất báo cáo HTML/XML trực quan.</td>
+                    <td>Công cụ tự động dễ báo dương tính giả (false positives) và khó phát hiện các lỗi logic phân quyền nghiệp vụ phức tạp (cần kết hợp test thủ công).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>7. Các công cụ bổ trợ khác</strong></td>
+                    <td>Quản lý cấu hình SCM (Git), Đo độ phủ code (Coverage tools), Kiểm thử CSDL (SQL/DB Testing), Giám sát (Monitoring), Quản lý sự cố.</td>
+                    <td>Đảm bảo toàn vẹn phiên bản mã nguồn, đo chính xác % phủ câu lệnh/nhánh và theo dõi sức khỏe hệ thống thực tế.</td>
+                    <td>Cần tích hợp đồng bộ vào quy trình CI/CD chung của đội phát triển.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- 7.8 Kim tự tháp kiểm thử & Áp vào 2 dự án -->
+          <article class="section-card" data-cat="method">
+            <h3>7.8 Kim tự tháp Kiểm thử (Test Pyramid — Slide 392–393) &amp; Áp dụng vào Dự án <span class="badge badge-method">Liên hệ Dự án</span></h3>
+            <p>Theo mô hình Kim tự tháp kiểm thử ở Slide 392, một dự án hiệu quả phải phân bổ tỷ trọng từ đáy lên đỉnh: <strong>Đáy rộng nhất là Unit Tests / Component Tests</strong> (chạy cực nhanh, rẻ nhất) → <strong>Tầng giữa là Acceptance / Integration Tests ở tầng API</strong> → <strong>Tầng trên là GUI Automated Tests</strong> → <strong>Đỉnh là Manual / Exploratory Tests</strong>.</p>
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>🤖 Tổ hợp công cụ QA đề xuất cho dự án MeetingMind</h4>
+                <ul>
+                  <li><strong>Unit &amp; Static Analysis:</strong> Jest (cho NestJS/Next.js) + SonarQube kiểm tra logic <code>core-service</code> &amp; khóa <code>idempotencyKey</code>.</li>
+                  <li><strong>API &amp; Message Queue:</strong> Postman / Newman test <code>api-gateway</code> (<code>/media-file/upload</code>, <code>/minutes/approve</code>) &amp; luồng đồng bộ Trello.</li>
+                  <li><strong>UI &amp; Hiệu năng &amp; Bảo mật:</strong> Selenium WebDriver (kéo thả Kanban, khóa sửa biên bản), JMeter (đo độ trễ đồng bộ ~15s), OWASP ZAP (kiểm tra JWT token &amp; RBAC 4 vai trò), Jira quản lý Bug.</li>
+                </ul>
+              </div>
+              <div class="mini-card">
+                <h4>🏫 Tổ hợp công cụ QA đề xuất cho dự án S-School</h4>
+                <ul>
+                  <li><strong>Unit Test:</strong> JUnit / Jest kiểm thử hộp trắng công thức tính học phí <code>BR-05</code> và kiểm tra miền điểm <code>[0..10]</code>.</li>
+                  <li><strong>API Testing:</strong> Postman kết hợp tài liệu <strong>Swagger</strong> có sẵn của dịch vụ <code>SSO-QLDO</code>, <code>CORE-SCHOOL</code>, <code>FINANCE</code> qua AWS API Gateway.</li>
+                  <li><strong>Performance &amp; Security:</strong> Apache JMeter kiểm chứng <code>NFR-04</code> (API phản hồi &lt; 2s ở mùa nhập điểm/thu học phí cao điểm); OWASP ZAP kiểm chứng <code>NFR-01</code> chống leo thang đặc quyền ký vượt cấp học bạ.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <div class="page-nav-footer">
+            <button class="btn-action" onclick="navigateTo('chuong-6')">← Chương 6: Kiểm thử Hộp trắng</button>
+            <button class="btn-action btn-primary" onclick="navigateTo('phuong-phap-bai-tap')">Phương pháp giải BT &amp; Máy tính →</button>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 8: PHƯƠNG PHÁP SUY LUẬN GIẢI BÀI TẬP & MÁY TÍNH TƯƠNG TÁC
+             =================================================================== -->
+        <section class="page-view" id="phuong-phap-bai-tap" data-title="Phương pháp suy luận giải bài tập & Máy tính tương tác">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-meta-tag">Thực hành &amp; Luyện kỹ năng • Bám sát Đề thi RIPT</span>
+              <h2>Phương pháp Suy luận Giải Bài tập &amp; Công cụ Tính nhanh</h2>
+              <p>Hệ thống hóa phương pháp nhận diện dạng bài, công cụ tự động sinh biên BVA &amp; kiểm tra độ phức tạp chu trình V(G), cùng 4 bài tập mẫu giải chi tiết từng bước.</p>
+            </div>
+          </div>
+
+          <!-- Bảng phác đồ chọn kỹ thuật kiểm thử -->
+          <article class="section-card">
+            <h3>🧭 Phác đồ Suy luận: Đọc Đề bài / Tính năng Dự án → Chọn đúng Kỹ thuật trong 10 giây</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Dấu hiệu nhận biết trong Đề bài / Use Case dự án</th>
+                    <th>Kỹ thuật phải áp dụng</th>
+                    <th>Các bước trình bày để đạt điểm tối đa</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Có <strong>khoảng số, độ dài chuỗi, dung lượng/thời lượng tệp</strong> (VD: tín chỉ <code>12..24</code>, mật khẩu <code>8..30</code>, điểm số <code>0..10</code>, file ≤ 120 phút).</td>
+                    <td><strong>Phân lớp tương đương (EP) + Giá trị biên (BVA)</strong></td>
+                    <td>1) Lập bảng Lớp tương đương (Valid + Invalid miền + Invalid kiểu dữ liệu/rỗng).<br/>2) Xác định 7 mốc biên <code>Min-, Min, Min+, Nom, Max-, Max, Max+</code>.<br/>3) Lập bảng Test Case có Input cụ thể &amp; Expected Output cụ thể.</td>
+                  </tr>
+                  <tr>
+                    <td>Có <strong>nhiều điều kiện nghiệp vụ kết hợp đồng thời</strong> (VD: VIP + Đơn ≥ 1 triệu + Mã KM; hoặc Đúng phân công + Sổ điểm mở + Điểm hợp lệ; hoặc Có người làm + Đúng quyền PM).</td>
+                    <td><strong>Bảng quyết định (Decision Table)</strong></td>
+                    <td>1) Liệt kê <code>k</code> điều kiện (Causes) và các hành động (Effects).<br/>2) Lập bảng <code>2^k</code> cột luật (hoặc rút gọn cột vô lý bằng dấu <code>-</code>).<br/>3) Chuyển từng cột luật thành 1 Test Case hoàn chỉnh.</td>
+                  </tr>
+                  <tr>
+                    <td>Có <strong>quy trình duyệt nhiều bước, vòng đời trạng thái, cấm nhảy cóc</strong> (VD: Biên bản <code>Nháp → Chờ duyệt → Đã duyệt</code>; Kanban 4 cột; Ký học bạ 4 cấp).</td>
+                    <td><strong>Chuyển dịch trạng thái (State Transition)</strong></td>
+                    <td>1) Vẽ sơ đồ / bảng trạng thái (State – Event – Action – Next State).<br/>2) Thiết kế TC phủ 100% cung hợp lệ (Phủ cấp 2).<br/>3) Bổ sung TC <em>chuyển trạng thái bất hợp lệ</em> (ký vượt cấp, sửa khi đã khóa).</td>
+                  </tr>
+                  <tr>
+                    <td>Có <strong>nhiều ô chọn cấu hình/bộ lọc</strong> gây bùng nổ tổ hợp (VD: Định dạng file × Loại cuộc họp × Vai trò × Trình duyệt).</td>
+                    <td><strong>Kiểm thử theo cặp (Pairwise)</strong></td>
+                    <td>1) Tính số tổ hợp vét cạn tích Đề-các để chỉ ra sự bùng nổ.<br/>2) Ghép bảng tổ hợp đôi sao cho mọi cặp giá trị giữa 2 tham số bất kỳ đều xuất hiện ≥ 1 lần.</td>
+                  </tr>
+                  <tr>
+                    <td>Cho <strong>đoạn mã giả (Pseudocode) / hàm xử lý</strong> có <code>IF-ELSE, FOR, WHILE</code>.</td>
+                    <td><strong>Hộp trắng: Đồ thị dòng CFG &amp; Đường cơ sở</strong></td>
+                    <td>1) Đánh số nút câu lệnh &amp; vẽ CFG.<br/>2) Tính <code>V(G) = E - N + 2 = P + 1</code>.<br/>3) Liệt kê <code>V(G)</code> đường tuyến tính độc lập.<br/>4) Chọn Input/Output từng đường &amp; so sánh Phủ câu lệnh vs Phủ nhánh.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Interactive Calculators -->
+          <article class="section-card">
+            <h3>🧮 Máy tính Tương tác Kiểm tra nhanh Bài tập BVA &amp; Hộp trắng CFG</h3>
+            <div class="calc-grid">
+              <!-- Calculator 1: BVA -->
+              <div class="mini-card">
+                <h4>1. Máy tính Giá trị Biên (BVA Generator)</h4>
+                <div class="form-row">
+                  <label for="bvaMin">Biên dưới hợp lệ (Min) &amp; Biên trên hợp lệ (Max):</label>
+                  <div style="display:flex;gap:0.5rem;">
+                    <input type="number" id="bvaMin" value="12" step="any" placeholder="Min (VD: 12)" />
+                    <input type="number" id="bvaMax" value="24" step="any" placeholder="Max (VD: 24)" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <label for="bvaStep">Bước nhảy đơn vị nhỏ nhất (Step — số nguyên: 1; điểm lẻ 0.25; tiền: 1):</label>
+                  <div style="display:flex;gap:0.5rem;">
+                    <input type="number" id="bvaStep" value="1" step="any" />
+                    <input type="number" id="bvaVars" value="1" min="1" max="6" title="Số biến độc lập n" placeholder="Số biến n" />
+                  </div>
+                </div>
+                <button class="btn-action btn-primary" id="btnCalcBva" style="width:100%;justify-content:center;">Tính mốc biên &amp; Số lượng Test Case</button>
+                <div class="calc-output" id="bvaOutput"></div>
+              </div>
+
+              <!-- Calculator 2: Cyclomatic Complexity V(G) -->
+              <div class="mini-card">
+                <h4>2. Máy tính Độ phức tạp Chu trình V(G)</h4>
+                <div class="form-row">
+                  <label for="cfgEdges">Số cung / cạnh mũi tên (E) &amp; Số nút đồ thị (N):</label>
+                  <div style="display:flex;gap:0.5rem;">
+                    <input type="number" id="cfgEdges" value="8" min="1" placeholder="Số cung E" />
+                    <input type="number" id="cfgNodes" value="7" min="1" placeholder="Số nút N" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <label for="cfgPredicates">Số nút quyết định nhị phân (P — số lệnh IF / WHILE đơn):</label>
+                  <input type="number" id="cfgPredicates" value="2" min="0" />
+                </div>
+                <button class="btn-action btn-primary" id="btnCalcCfg" style="width:100%;justify-content:center;">Kiểm tra chéo công thức V(G)</button>
+                <div class="calc-output" id="cfgOutput"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4 Bài tập mẫu kinh điển giải chi tiết -->
+          <article class="section-card">
+            <h3>📝 4 Bài tập Mẫu Kinh điển Giải Chi tiết Từng bước (Chuẩn Đề thi RIPT)</h3>
+
+            <!-- Bài mẫu 1 -->
+            <div class="exam-part">
+              <div class="exam-part-title">Bài tập mẫu 1 (EP + BVA + Thứ tự kiểm tra kiểu dữ liệu): Hệ thống đăng ký tín chỉ</div>
+              <p><strong>Đề bài:</strong> Hệ thống đăng ký học phần quy định tổng số tín chỉ hợp lệ từ <strong>12 đến 24</strong> (bao gồm cả 12 và 24), giá trị nhập phải là <strong>số nguyên</strong> (kiểm tra kiểu dữ liệu được thực hiện trước kiểm tra miền giá trị). Hãy: (a) Xác định các lớp tương đương; (b) Thiết kế bộ Test Case giá trị biên kết hợp lớp không hợp lệ tối ưu; (c) Giải thích vì sao không cần test mọi số từ 12 đến 24.</p>
+              <div class="solution-toggle open">
+                <button class="solution-btn" onclick="toggleSolution(this)"><span>📖 Xem lời giải chuẩn từng ý</span><span>▼</span></button>
+                <div class="solution-body">
+                  <p><strong>a) Xác định các lớp tương đương:</strong></p>
+                  <ul>
+                    <li><strong>Về kiểu dữ liệu (kiểm tra trước):</strong> <code>EC1 (Hợp lệ)</code>: Số nguyên; <code>EC2 (Không hợp lệ)</code>: Số thực thập phân (VD: <code>12.5</code>); <code>EC3 (Không hợp lệ)</code>: Ký tự chữ / đặc biệt (VD: <code>"abc"</code>); <code>EC4 (Không hợp lệ)</code>: Bỏ trống (<code>""</code>).</li>
+                    <li><strong>Về miền giá trị (khi đã là số nguyên):</strong> <code>EC5 (Hợp lệ)</code>: <code>12 ≤ x ≤ 24</code>; <code>EC6 (Không hợp lệ - dưới biên)</code>: <code>x &lt; 12</code> (tức <code>x ≤ 11</code>); <code>EC7 (Không hợp lệ - trên biên)</code>: <code>x &gt; 24</code> (tức <code>x ≥ 25</code>).</li>
+                  </ul>
+                  <p><strong>b) Bảng 10 Test Case kết hợp BVA (Robustness 7 mốc biên) + EP sai kiểu dữ liệu tối ưu:</strong></p>
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr><th>Mã TC</th><th>Phân loại biên / Lớp</th><th>Dữ liệu Input</th><th>Kết quả mong đợi (Expected Output)</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td><code>TC01</code></td><td>Biên dưới không hợp lệ (<code>Min-</code> / EC6)</td><td><code>11</code></td><td>Từ chối đăng ký, báo lỗi: "Số tín chỉ tối thiểu phải từ 12".</td></tr>
+                        <tr><td><code>TC02</code></td><td>Biên dưới hợp lệ (<code>Min</code> / EC5)</td><td><code>12</code></td><td>Chấp nhận, ghi nhận đăng ký 12 tín chỉ thành công.</td></tr>
+                        <tr><td><code>TC03</code></td><td>Sát trên biên dưới (<code>Min+</code> / EC5)</td><td><code>13</code></td><td>Chấp nhận, ghi nhận đăng ký 13 tín chỉ thành công.</td></tr>
+                        <tr><td><code>TC04</code></td><td>Giá trị danh nghĩa giữa miền (<code>Nom</code> / EC5)</td><td><code>18</code></td><td>Chấp nhận, ghi nhận đăng ký 18 tín chỉ thành công.</td></tr>
+                        <tr><td><code>TC05</code></td><td>Sát dưới biên trên (<code>Max-</code> / EC5)</td><td><code>23</code></td><td>Chấp nhận, ghi nhận đăng ký 23 tín chỉ thành công.</td></tr>
+                        <tr><td><code>TC06</code></td><td>Biên trên hợp lệ (<code>Max</code> / EC5)</td><td><code>24</code></td><td>Chấp nhận, ghi nhận đăng ký 24 tín chỉ thành công.</td></tr>
+                        <tr><td><code>TC07</code></td><td>Biên trên không hợp lệ (<code>Max+</code> / EC7)</td><td><code>25</code></td><td>Từ chối đăng ký, báo lỗi: "Số tín chỉ tối đa không vượt quá 24".</td></tr>
+                        <tr><td><code>TC08</code></td><td>Sai kiểu: số thập phân trong miền (EC2)</td><td><code>12.5</code></td><td>Từ chối ngay ở bước kiểm tra kiểu, báo lỗi: "Dữ liệu không phải số nguyên".</td></tr>
+                        <tr><td><code>TC09</code></td><td>Sai kiểu: số thập phân ngoài miền (EC2 ưu tiên)</td><td><code>26.5</code></td><td>Báo lỗi: "Dữ liệu không phải số nguyên" (vì kiểm tra kiểu chạy trước kiểm tra giới hạn 24!).</td></tr>
+                        <tr><td><code>TC10</code></td><td>Sai kiểu: chuỗi chữ / để trống (EC3, EC4)</td><td><code>"abc"</code> / <code>""</code></td><td>Từ chối, báo lỗi yêu cầu nhập số nguyên hợp lệ.</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p><strong>c) Giải thích vì sao không cần test toàn bộ 13 số nguyên từ 12 đến 24:</strong> Theo nguyên lý phân lớp tương đương, các số nguyên bên trong khoảng <code>(13..23)</code> cùng đi qua đúng một nhánh điều kiện <code>(isInteger(x) &amp;&amp; x &gt;= 12 &amp;&amp; x &lt;= 24)</code>. Khi đã kiểm tra chặt 2 đầu mút biên (<code>12, 13, 23, 24</code>) và 1 đại diện giữa miền (<code>18</code>), việc thử thêm <code>14, 15, 16...</code> không đi qua nhánh mã mới nào nên không tăng xác suất phát hiện lỗi mà chỉ gây lãng phí tài nguyên kiểm thử.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bài mẫu 2 -->
+            <div class="exam-part">
+              <div class="exam-part-title">Bài tập mẫu 2 (Bảng quyết định + Mở rộng tổ hợp + Biên): Chính sách giảm giá đơn hàng</div>
+              <p><strong>Đề bài:</strong> Cửa hàng trực tuyến giảm giá theo 2 điều kiện: (1) Khách hàng VIP; (2) Giá trị đơn hàng từ <code>1.000.000đ</code> trở lên. Chính sách: VIP và đạt ngưỡng → giảm <strong>15%</strong>; chỉ VIP → giảm <strong>10%</strong>; chỉ đạt ngưỡng → giảm <strong>5%</strong>; không thỏa cả hai → <strong>0%</strong>. Hãy lập bảng quyết định, viết Test Case, kiểm tra biên tại <code>1.000.000đ</code> và giải thích cách mở rộng khi thêm điều kiện <em>"Mã khuyến mại hợp lệ / không hợp lệ"</em>.</p>
+              <div class="solution-toggle">
+                <button class="solution-btn" onclick="toggleSolution(this)"><span>📖 Xem lời giải chuẩn từng ý</span><span>▼</span></button>
+                <div class="solution-body">
+                  <p><strong>a) Bảng quyết định (2 điều kiện nhị phân → <code>2^2 = 4</code> luật):</strong></p>
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr><th>Điều kiện / Hành động</th><th>Luật R1</th><th>Luật R2</th><th>Luật R3</th><th>Luật R4</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td><strong>C1: Là thành viên VIP?</strong></td><td>Đúng (Y)</td><td>Đúng (Y)</td><td>Sai (N)</td><td>Sai (N)</td></tr>
+                        <tr><td><strong>C2: Đơn hàng ≥ 1.000.000đ?</strong></td><td>Đúng (Y)</td><td>Sai (N)</td><td>Đúng (Y)</td><td>Sai (N)</td></tr>
+                        <tr><td><strong>Hành động: Mức giảm giá</strong></td><td><strong>Giảm 15%</strong></td><td><strong>Giảm 10%</strong></td><td><strong>Giảm 5%</strong></td><td><strong>Giảm 0%</strong></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p><strong>b) 4 Test Case từ bảng quyết định + 3 Test Case biên tại ngưỡng 1.000.000đ:</strong></p>
+                  <ul>
+                    <li><code>TC_DT01 (R1)</code>: Khách VIP, đơn <code>1.500.000đ</code> → Giảm 15% (còn <code>1.275.000đ</code>).</li>
+                    <li><code>TC_DT02 (R2)</code>: Khách VIP, đơn <code>600.000đ</code> → Giảm 10% (còn <code>540.000đ</code>).</li>
+                    <li><code>TC_DT03 (R3)</code>: Khách thường, đơn <code>1.500.000đ</code> → Giảm 5% (còn <code>1.425.000đ</code>).</li>
+                    <li><code>TC_DT04 (R4)</code>: Khách thường, đơn <code>600.000đ</code> → Giảm 0% (còn <code>600.000đ</code>).</li>
+                    <li><strong>Kiểm tra giá trị biên tại mốc 1.000.000đ</strong> (giữ khách thường để cô lập biến ngưỡng): <code>999.999đ (Min-)</code> → Giảm 0%; <code>1.000.000đ (Min)</code> → Giảm 5% (còn <code>950.000đ</code>); <code>1.000.001đ (Min+)</code> → Giảm 5%. (Bắt lỗi lập trình viên gõ nhầm <code>&gt; 1000000</code> thay vì <code>&gt;= 1000000</code>!).</li>
+                  </ul>
+                  <p><strong>c) Cách mở rộng khi thêm điều kiện C3 "Mã khuyến mại":</strong> Biến C3 có 3 trạng thái thực tế (<em>Không nhập mã</em>, <em>Nhập mã hợp lệ</em>, <em>Nhập mã không hợp lệ/hết hạn</em>). Khi đó bảng quyết định mở rộng thành <code>2 × 2 × 3 = 12</code> luật. Ta có thể <strong>rút gọn (collapse)</strong> các cột mà <code>C3 = Mã không hợp lệ</code> nếu quy tắc nghiệp vụ chặn thanh toán và báo lỗi mã ngay bất kể C1, C2 (dùng ký hiệu <code>-</code> cho C1, C2 → gom 4 cột lỗi mã thành 1–2 TC đại diện), còn 8 cột <code>(Không mã / Mã hợp lệ) × 4 luật cũ</code> giữ nguyên để không bỏ sót bất kỳ tổ hợp cộng dồn giảm giá nào!</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bài mẫu 3 -->
+            <div class="exam-part">
+              <div class="exam-part-title">Bài tập mẫu 3 (Kiểm thử Hộp trắng CFG — Đề số 3 &amp; Đề số 4): Rẽ nhánh lồng nhau</div>
+              <p><strong>Đề bài:</strong> Cho đoạn mã giả sau:</p>
+<pre><code>(1) READ x, y
+(2) IF x &gt;= 7 THEN
+(3)     IF y &lt; 11 THEN
+(4)         z = x + y
+        ELSE
+(5)         z = x - y
+        ENDIF
+    ELSE
+(6)     IF y &gt;= 29 THEN
+(7)         z = 2 * x
+        ELSE
+(8)         z = 2
+        ENDIF
+    ENDIF
+(9) PRINT z</code></pre>
+              <p>Hãy: (a) Vẽ đồ thị luồng điều khiển CFG; (b) Xác định số nút quyết định <code>P</code> và tính <code>V(G)</code>; (c) Liệt kê các đường tuyến tính độc lập cơ bản; (d) Thiết kế bộ Test Case phủ tất cả các nhánh; (e) Giải thích vì sao số TC tối thiểu phủ nhánh đúng bằng <code>V(G)</code> và phân biệt phủ câu lệnh với phủ nhánh.</p>
+              <div class="solution-toggle">
+                <button class="solution-btn" onclick="toggleSolution(this)"><span>📖 Xem lời giải chuẩn + Đồ thị CFG</span><span>▼</span></button>
+                <div class="solution-body">
+                  <div class="diagram-box">
+                    <svg viewBox="0 0 640 230" width="600" height="215" role="img" aria-label="CFG bài mẫu 3">
+                      <defs>
+                        <marker id="arrCfg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+                        </marker>
+                      </defs>
+                      <!-- Nodes -->
+                      <circle cx="50" cy="115" r="20" fill="#1e293b"/><text x="50" y="119" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">1</text>
+                      <circle cx="145" cy="115" r="22" fill="#dc2626"/><text x="145" y="119" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">2 (P1)</text>
+                      <circle cx="265" cy="55" r="22" fill="#dc2626"/><text x="265" y="59" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">3 (P2)</text>
+                      <circle cx="265" cy="175" r="22" fill="#dc2626"/><text x="265" y="179" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">6 (P3)</text>
+                      <circle cx="405" cy="25" r="19" fill="#2563eb"/><text x="405" y="29" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">4</text>
+                      <circle cx="405" cy="85" r="19" fill="#2563eb"/><text x="405" y="89" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">5</text>
+                      <circle cx="405" cy="145" r="19" fill="#2563eb"/><text x="405" y="149" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">7</text>
+                      <circle cx="405" cy="205" r="19" fill="#2563eb"/><text x="405" y="209" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">8</text>
+                      <circle cx="560" cy="115" r="22" fill="#059669"/><text x="560" y="119" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">9</text>
+                      <!-- Edges -->
+                      <line x1="70" y1="115" x2="119" y2="115" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrCfg)"/>
+                      <line x1="165" y1="103" x2="241" y2="63" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrCfg)"/><text x="195" y="74" font-size="11" font-weight="700" fill="#059669">T</text>
+                      <line x1="165" y1="127" x2="241" y2="167" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrCfg)"/><text x="195" y="160" font-size="11" font-weight="700" fill="#dc2626">F</text>
+                      <line x1="286" y1="47" x2="382" y2="28" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrCfg)"/><text x="330" y="30" font-size="11" font-weight="700" fill="#059669">T</text>
+                      <line x1="286" y1="63" x2="382" y2="82" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrCfg)"/><text x="330" y="85" font-size="11" font-weight="700" fill="#dc2626">F</text>
+                      <line x1="286" y1="167" x2="382" y2="148" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrCfg)"/><text x="330" y="150" font-size="11" font-weight="700" fill="#059669">T</text>
+                      <line x1="286" y1="183" x2="382" y2="202" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrCfg)"/><text x="330" y="205" font-size="11" font-weight="700" fill="#dc2626">F</text>
+                      <line x1="424" y1="29" x2="538" y2="103" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrCfg)"/>
+                      <line x1="424" y1="88" x2="536" y2="111" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrCfg)"/>
+                      <line x1="424" y1="142" x2="536" y2="119" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrCfg)"/>
+                      <line x1="424" y1="201" x2="538" y2="127" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrCfg)"/>
+                    </svg>
+                  </div>
+                  <ul>
+                    <li><strong>b) Số nút quyết định &amp; Độ phức tạp chu trình:</strong> Đồ thị có <code>N = 9</code> nút (hoặc 10 nếu gộp/tách <code>1→2</code>; lưu ý nếu gộp nút 1 và 2 thành 1 nút đầu thì <code>N=8, E=10</code>, còn tách riêng nút 1 và nút 2 như hình trên thì <code>N = 9</code> nút, <code>E = 11</code> cung) và <strong><code>P = 3</code> nút quyết định nhị phân</strong> (nút 2: <code>x &gt;= 7</code>, nút 3: <code>y &lt; 11</code>, nút 6: <code>y &gt;= 29</code>).<br/>
+                    Áp dụng công thức: <code>V(G) = E - N + 2 = 11 - 9 + 2 = 4</code>; kiểm chứng <code>V(G) = P + 1 = 3 + 1 = 4</code>.</li>
+                    <li><strong>c) 4 Đường thi hành tuyến tính độc lập cơ bản:</strong>
+                      <ol>
+                        <li><code>Path 1: 1 → 2(T) → 3(T) → 4 → 9</code></li>
+                        <li><code>Path 2: 1 → 2(T) → 3(F) → 5 → 9</code></li>
+                        <li><code>Path 3: 1 → 2(F) → 6(T) → 7 → 9</code></li>
+                        <li><code>Path 4: 1 → 2(F) → 6(F) → 8 → 9</code></li>
+                      </ol>
+                    </li>
+                    <li><strong>d) Bộ 4 Test Case bao phủ 100% các nhánh:</strong>
+                      <ul>
+                        <li><code>TC1 (Path 1: x ≥ 7, y &lt; 11)</code>: Input <code>(x = 10, y = 5)</code> → <code>z = 10 + 5 = 15</code> → In <code>15</code>.</li>
+                        <li><code>TC2 (Path 2: x ≥ 7, y ≥ 11)</code>: Input <code>(x = 10, y = 12)</code> → <code>z = 10 - 12 = -2</code> → In <code>-2</code>.</li>
+                        <li><code>TC3 (Path 3: x &lt; 7, y ≥ 29)</code>: Input <code>(x = 5, y = 30)</code> → <code>z = 2 * 5 = 10</code> → In <code>10</code>.</li>
+                        <li><code>TC4 (Path 4: x &lt; 7, y &lt; 29)</code>: Input <code>(x = 5, y = 10)</code> → <code>z = 2</code> → In <code>2</code>.</li>
+                      </ul>
+                    </li>
+                    <li><strong>e) Giải thích:</strong> Vì cấu trúc rẽ nhánh ở đây là <strong>cây phân nhánh lồng nhau (nested tree) không giao hội giữa chừng</strong>, tạo ra 4 nhánh lá hoàn toàn rời nhau (nút 4, 5, 7, 8). Mỗi lần chạy chương trình chỉ đi được đúng 1 trong 4 lá này, nên cần tối thiểu đúng <strong>4 Test Case (= <code>V(G)</code>)</strong> để phủ hết 6 nhánh Đúng/Sai của 3 điều kiện (cũng đồng thời là số TC tối thiểu để phủ 100% các câu lệnh 4, 5, 7, 8).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bài mẫu 4 -->
+            <div class="exam-part">
+              <div class="exam-part-title">Bài tập mẫu 4 (Pairwise — Đề số 4 Câu 2a): Lập bảng Pairwise 3 tham số trong 2 phút</div>
+              <p><strong>Đề bài:</strong> Minh họa kỹ thuật Pairwise với 1 ví dụ có 3 tham số đầu vào, mỗi tham số có 2 giá trị, và chỉ ra số lượng Test Case tiết kiệm được.</p>
+              <div class="solution-toggle">
+                <button class="solution-btn" onclick="toggleSolution(this)"><span>📖 Xem lời giải mẫu cực gọn</span><span>▼</span></button>
+                <div class="solution-body">
+                  <p>Giả sử kiểm thử tính năng Xuất biên bản PDF với 3 tham số: <strong>Hệ điều hành</strong> <code>{Windows, macOS}</code>, <strong>Trình duyệt</strong> <code>{Chrome, Edge}</code>, <strong>Quyền người dùng</strong> <code>{PM, Thành viên}</code>.</p>
+                  <ul>
+                    <li>Nếu kiểm thử vét cạn mọi tổ hợp: <code>2 × 2 × 2 = 8</code> Test Case.</li>
+                    <li>Áp dụng <strong>Pairwise (Mảng trực giao <code>L4</code>)</strong>, chỉ cần <strong>4 Test Case</strong> đã phủ sạch toàn bộ 12 cặp giá trị đôi giữa bất kỳ 2 tham số nào (giảm 50% số lượng TC):
+                      <ol>
+                        <li><code>TC1: (Windows, Chrome, PM)</code></li>
+                        <li><code>TC2: (Windows, Edge, Thành viên)</code></li>
+                        <li><code>TC3: (macOS, Chrome, Thành viên)</code></li>
+                        <li><code>TC4: (macOS, Edge, PM)</code></li>
+                      </ol>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="page-nav-footer">
+            <button class="btn-action" onclick="navigateTo('chuong-7')">← Chương 7: Các công cụ SQA</button>
+            <button class="btn-action btn-primary" onclick="navigateTo('de-thi-mau')">🔥 Sang Menu Đề thi mẫu 2 Dự án →</button>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 9: ĐỀ THI MẪU BÁM SÁT ẢNH YÊU CẦU CHO 2 DỰ ÁN (MEETINGMIND & S-SCHOOL)
+             =================================================================== -->
+        <section class="page-view" id="de-thi-mau" data-title="Đề thi mẫu thực chiến: Dự án MeetingMind & S-School">
+          <div class="chapter-header" style="border-left-color:var(--accent-amber);">
+            <div>
+              <span class="chapter-meta-tag" style="background:var(--accent-amber-bg);color:var(--accent-amber);">🔥 Đề thi mẫu thực chiến • Bám sát 100% cấu trúc 3 phần thầy yêu cầu</span>
+              <h2>Bộ Đề Thi Mẫu Cá Nhân Áp Dụng Trên 2 Dự Án: MeetingMind &amp; S-School</h2>
+              <p>Mỗi đề thi gồm trọn vẹn 3 phần đúng yêu cầu phòng thi: <strong>(I) Tiểu luận lý thuyết &amp; rà soát chất lượng dự án</strong> • <strong>(II) Thực hành thiết kế &amp; thực thi Test Case trên Use Case</strong> • <strong>(III) Phân tích tình huống thay đổi bất ngờ (xác định TC cần sửa, TC bổ sung &amp; thay đổi thiết kế)</strong>.</p>
+            </div>
+          </div>
+
+          <!-- Project Switcher -->
+          <div class="project-switcher" role="tablist" aria-label="Chọn dự án">
+            <button class="project-tab-btn active" id="btnProjMeetingMind" onclick="switchProject('meetingmind')">
+              <h3>🎙️ Dự án 1: Hệ thống MEETINGMIND</h3>
+              <p>Trợ lý AI ghi biên bản &amp; quản lý công việc (3 Luồng nối tiếp: Tải tệp ghi âm AI • Chỉnh sửa &amp; Phê duyệt biên bản • Duyệt Task, Kanban 4 cột &amp; Đồng bộ Trello/Telegram)</p>
+            </button>
+            <button class="project-tab-btn" id="btnProjSSchool" onclick="switchProject('sschool')">
+              <h3>🏫 Dự án 2: Hệ thống Giáo dục số S-SCHOOL</h3>
+              <p>Nền tảng quản lý nhà trường trên AWS (5 Module cốt lõi: Phân công GVCN • Điểm danh buổi • Nhập điểm định kỳ • Ký số học bạ 4 cấp • Tính tiền học phí phải thu)</p>
+            </button>
+          </div>
+
+          <!-- Dynamic Exam Container populated from structured exam database in script.js -->
+          <div id="projectExamContainer"></div>
+
+          <div class="page-nav-footer">
+            <button class="btn-action" onclick="navigateTo('phuong-phap-bai-tap')">← Phương pháp giải BT &amp; Máy tính</button>
+            <button class="btn-action btn-primary" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Lên đầu trang</button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
